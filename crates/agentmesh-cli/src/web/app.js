@@ -200,9 +200,21 @@ function renderPeers() {
   }
 
   tbody.innerHTML = filtered
-    .map(
-      (p) => `<tr>
-        <td>${escapeHtml(p.display_name || "—")}</td>
+    .map((p) => {
+      const label = p.display_name || "Peer";
+      const initials = label
+        .split(/\s+/)
+        .filter(Boolean)
+        .slice(0, 2)
+        .map((w) => w[0].toUpperCase())
+        .join("") || "AM";
+      return `<tr>
+        <td>
+          <div class="peer-cell">
+            <span class="peer-avatar ${p.status}">${escapeHtml(initials)}</span>
+            <span>${escapeHtml(p.display_name || "—")}</span>
+          </div>
+        </td>
         <td><code>${escapeHtml(p.agent_id.slice(0, 22))}...</code></td>
         <td><span class="tag">${escapeHtml(p.trust_tier)}</span></td>
         <td><span class="tag ${p.status}">${escapeHtml(p.status)}</span></td>
@@ -211,8 +223,8 @@ function renderPeers() {
             ? `<button class="btn-danger" onclick="revokePeer('${escapeHtml(p.agent_id)}')">Revoke</button>`
             : "—"
         }</td>
-      </tr>`
-    )
+      </tr>`;
+    })
     .join("");
 }
 

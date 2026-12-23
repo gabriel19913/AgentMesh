@@ -301,11 +301,15 @@ code, .mono { font-family: var(--mono); font-size: 12.5px; }
 /* Panels */
 .panel {
   border: 1px solid var(--border);
-  border-radius: 8px;
+  border-radius: 10px;
   background: var(--surface);
   padding: 20px;
   margin-bottom: 16px;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.03);
+  transition: border-color 150ms ease;
 }
+
+.panel:hover { border-color: var(--border-strong); }
 
 .panel.flush { padding: 0; overflow-x: auto; }
 
@@ -360,6 +364,35 @@ th {
   letter-spacing: 0.05em;
 }
 .right { text-align: right; }
+
+.peer-cell {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.peer-avatar {
+  width: 28px;
+  height: 28px;
+  border-radius: 7px;
+  border: 1px solid var(--border-strong);
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--mono);
+  font-size: 11px;
+  font-weight: 600;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  letter-spacing: 0.02em;
+}
+
+.peer-avatar.active { border-color: rgba(16, 185, 129, 0.45); color: var(--accent); }
+.peer-avatar.revoked { border-color: rgba(239, 68, 68, 0.4); color: var(--danger); }
+
+.btn-primary:active, .btn-subtle:active, .btn-danger:active, .tier-opt:active {
+  transform: translateY(0.5px);
+}
 
 .tag {
   display: inline-block;
