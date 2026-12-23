@@ -4,6 +4,8 @@
 *.pdb
 
 # Local state, databases, keystores, and secrets
+.agentmesh*/
+*.pass
 *.db
 *.db-shm
 *.db-wal

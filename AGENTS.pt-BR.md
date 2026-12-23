@@ -39,7 +39,8 @@ Este arquivo define as regras de engenharia, fronteiras arquiteturais, invariant
 4. **Garantia em tempo de compilação (`FR-07`, `FR-08`):** nenhuma mensagem sai da `ConversationCell` sem o *newtype* `ApprovedOutboundMessage` (criado apenas após `Allow` ou aprovação humana).
 5. **Cleanup garantido:** usar `std::mem::DropGuard` (Rust 1.100+) para encerramento limpo de sessões, células e containers.
 6. **Build padrão 100% Pure Rust:** não introduzir dependências C/OpenSSL/`liboqs` no build padrão.
-7. **Inglês no código:** código-fonte, comentários `///`, mensagens CLI/erro e commits devem ser escritos em inglês (padrão global open source).
+7. **Painel Web Embutido (`crates/agentmesh-cli/src/web/`):** deve permanecer embutido via `include_str!` sem dependências Node/npm/CDN e exigindo Bearer Token em tempo constante em `/api/v1/*` para binding não-loopback.
+8. **Inglês no código:** código-fonte, comentários `///`, mensagens CLI/erro e commits devem ser escritos em inglês (padrão global open source).
 
 ---
 

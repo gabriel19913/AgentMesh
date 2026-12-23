@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AgentMesh — Control Dashboard</title>
+  <link rel="stylesheet" href="/assets/style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-logo" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="5" r="2.5"></circle>
+            <circle cx="5" cy="18" r="2.5"></circle>
+            <circle cx="19" cy="18" r="2.5"></circle>
+            <path d="M10.8 7.2L6.2 15.8M13.2 7.2l4.6 8.6M7.5 18h9"></path>
+          </svg>
+        </div>
+        <div>
+          <div class="brand-title">AgentMesh</div>
+          <div class="brand-sub" data-i18n="subtitle">Post-Quantum E2EE</div>
+        </div>
+      </div>
+
+      <nav class="nav" id="nav">
+        <button class="nav-item active" data-tab="overview">
+          <span class="nav-dot"></span><span data-i18n="nav_overview">Overview</span>
+        </button>
+        <button class="nav-item" data-tab="peers">
+          <span class="nav-dot"></span><span data-i18n="nav_peers">Peers</span>
+          <span class="badge" id="nav-peers-count">0</span>
+        </button>
+        <button class="nav-item" data-tab="invites">
+          <span class="nav-dot"></span><span data-i18n="nav_invites">Invites</span>
+        </button>
+        <button class="nav-item" data-tab="approvals">
+          <span class="nav-dot"></span><span data-i18n="nav_approvals">Sentinel Approvals</span>
+          <span class="badge warn" id="nav-approvals-count">0</span>
+        </button>
+        <button class="nav-item" data-tab="mcp">
+          <span class="nav-dot"></span><span data-i18n="nav_mcp">MCP Connect</span>
+        </button>
+        <button class="nav-item" data-tab="audit">
+          <span class="nav-dot"></span><span data-i18n="nav_audit">Security &amp; Audit</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="status-pill"><span class="pulse"></span><span data-i18n="daemon_online">Daemon Online</span></div>
+        <div class="pq-tag">Ed25519 + ML-DSA-65</div>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div class="node-id-box">
+          <span class="label" data-i18n="node_id">Node AgentId</span>
+          <code id="top-agent-id">loading...</code>
+          <button class="btn-icon" id="copy-agent-id" title="Copy AgentId">Copy</button>
+        </div>
+        <div class="topbar-actions">
+          <button class="btn btn-ghost" id="btn-refresh" data-i18n="refresh">Refresh</button>
+          <button class="btn btn-ghost" id="btn-lang" title="Switch Language">EN</button>
+          <button class="btn btn-ghost" id="btn-theme" title="Toggle Dark/Light Mode">Light</button>
+        </div>
+      </header>
+
+      <section class="content">
+        <!-- OVERVIEW -->
+        <div class="tab-panel active" id="tab-overview">
+          <div class="grid-4">
+            <div class="card kpi">
+              <div class="kpi-label" data-i18n="kpi_active_peers">Active Peers</div>
+              <div class="kpi-value" id="kpi-active">0</div>
+            </div>
+            <div class="card kpi">
+              <div class="kpi-label" data-i18n="kpi_pending">Pending Approvals</div>
+              <div class="kpi-value warn-text" id="kpi-approvals">0</div>
+            </div>
+            <div class="card kpi">
+              <div class="kpi-label" data-i18n="kpi_audit">Verified Audit Entries</div>
+              <div class="kpi-value ok-text" id="kpi-audit">0</div>
+            </div>
+            <div class="card kpi">
+              <div class="kpi-label" data-i18n="kpi_revoked">Revoked Peers</div>
+              <div class="kpi-value" id="kpi-revoked">0</div>
+            </div>
+          </div>
+
+          <div class="card">
+            <h2 data-i18n="node_summary">Node Configuration &amp; Cryptographic Posture</h2>
+            <dl class="kv-list">
+              <div><dt data-i18n="display_name">Display Name</dt><dd id="ov-name">—</dd></div>
+              <div><dt data-i18n="relay_url">Blind Relay</dt><dd><code id="ov-relay">—</code></dd></div>
+              <div><dt data-i18n="pq_suite">Hybrid PQ Suite</dt><dd><code id="ov-pq">—</code></dd></div>
+              <div><dt data-i18n="sentinel_mode">Sentinel Egress Gate</dt><dd class="ok-text">Fail-Closed (2-Stage: Regex &lt;5ms + LLM)</dd></div>
+            </dl>
+          </div>
+        </div>
+
+        <!-- PEERS -->
+        <div class="tab-panel" id="tab-peers">
+          <div class="panel-header">
+            <h2 data-i18n="peers_title">Paired Agents</h2>
+            <input type="search" id="peer-search" class="input" placeholder="Filter by name, AgentId or tier..." />
+          </div>
+          <div class="card table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th data-i18n="col_name">Name</th>
+                  <th data-i18n="col_agent_id">AgentId</th>
+                  <th data-i18n="col_tier">Trust Tier</th>
+                  <th data-i18n="col_status">Status</th>
+                  <th data-i18n="col_actions">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="peers-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- INVITES -->
+        <div class="tab-panel" id="tab-invites">
+          <div class="grid-2">
+            <div class="card">
+              <h2 data-i18n="create_invite">Create Single-Use Invite</h2>
+              <form id="form-create-invite" class="form">
+                <label>
+                  <span data-i18n="col_tier">Trust Tier</span>
+                  <select id="inv-tier" class="input">
+                    <option value="friend">Friend</option>
+                    <option value="trusted_partner">Trusted Partner</option>
+                    <option value="colleague">Colleague</option>
+                    <option value="external">External</option>
+                  </select>
+                </label>
+                <label>
+                  <span data-i18n="ttl_hours">TTL (hours)</span>
+                  <input id="inv-ttl" type="number" class="input" value="168" min="1" max="720" />
+                </label>
+                <label>
+                  <span data-i18n="direct_addr">Direct QUIC Address (optional, VPS)</span>
+                  <input id="inv-direct" type="text" class="input" placeholder="mesh.yourdomain.com:7421" />
+                </label>
+                <button type="submit" class="btn btn-primary" data-i18n="btn_generate_invite">Generate Signed Invite</button>
+              </form>
+              <div id="invite-output-wrap" class="output-box hidden">
+                <textarea id="invite-output" rows="3" readonly class="input mono"></textarea>
+                <button class="btn btn-ghost" id="btn-copy-invite" data-i18n="copy_uri">Copy URI</button>
+              </div>
+            </div>
+
+            <div class="card">
+              <h2 data-i18n="accept_invite">Accept Peer Invite</h2>
+              <form id="form-accept-invite" class="form">
+                <label>
+                  <span data-i18n="invite_uri">Invite URI</span>
+                  <textarea id="acc-uri" rows="4" class="input mono" placeholder="agentmesh://invite?v=1&..." required></textarea>
+                </label>
+                <label>
+                  <span data-i18n="peer_nickname">Nickname (optional)</span>
+                  <input id="acc-name" type="text" class="input" placeholder="Alice's OpenBot" />
+                </label>
+                <button type="submit" class="btn btn-primary" data-i18n="btn_accept_invite">Verify &amp; Pair Peer</button>
+              </form>
+            </div>
+          </div>
+        </div>
+
+        <!-- SENTINEL APPROVALS -->
+        <div class="tab-panel" id="tab-approvals">
+          <h2 data-i18n="approvals_title">Sentinel Escalated Messages</h2>
+          <div id="approvals-list" class="stack"></div>
+        </div>
+
+        <!-- MCP CONNECT -->
+        <div class="tab-panel" id="tab-mcp">
+          <h2 data-i18n="mcp_title">Connect OpenBot, OpenMausBot &amp; Claude Code (MCP)</h2>
+          <p class="muted" data-i18n="mcp_desc">Copy the configuration below into your MCP host — zero source code changes required.</p>
+          <div class="grid-2">
+            <div class="card">
+              <h3>OpenBot / OpenMausBot / Claude Code (stdio)</h3>
+              <pre class="code-block" id="mcp-snippet-stdio"></pre>
+              <button class="btn btn-ghost" data-copy="mcp-snippet-stdio" data-i18n="copy">Copy</button>
+            </div>
+            <div class="card">
+              <h3>Docker Container MCP (No Host Binary)</h3>
+              <pre class="code-block" id="mcp-snippet-docker"></pre>
+              <button class="btn btn-ghost" data-copy="mcp-snippet-docker" data-i18n="copy">Copy</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- SECURITY & AUDIT -->
+        <div class="tab-panel" id="tab-audit">
+          <div class="card">
+            <h2 data-i18n="audit_title">Tamper-Evident Audit Hash Chain</h2>
+            <p class="muted" data-i18n="audit_desc">Every pairing, revocation, and Sentinel decision is chained with SHA-256 in encrypted local SQLite.</p>
+            <div class="audit-actions">
+              <button class="btn btn-primary" id="btn-verify-audit" data-i18n="btn_verify_audit">Verify Audit Chain</button>
+              <span id="audit-result" class="muted"></span>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- AUTH MODAL (Non-loopback VPS Bearer Token) -->
+  <div id="auth-modal" class="modal hidden">
+    <div class="modal-card">
+      <h3>Bearer Token Required</h3>
+      <p class="muted">This AgentMesh daemon requires authentication for remote access.</p>
+      <input type="password" id="auth-token-input" class="input" placeholder="Paste bearer token..." />
+      <button class="btn btn-primary" id="btn-save-token">Unlock</button>
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden"></div>
+  <script src="/assets/app.js"></script>
+</body>
+</html>

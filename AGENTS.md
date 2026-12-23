@@ -44,6 +44,7 @@ agentmesh/
 - `agentmesh-core` MUST remain free of network, filesystem, database, or LLM HTTP clients. All adapters depend on `agentmesh-core` traits (`TransportPort`, `SentinelPort`, `LlmClient`, `StorePort`, `CellSandboxPort`).
 - Library crates use `thiserror`; only binaries (`agentmesh-cli`, `agentmesh-relay`) use `anyhow`.
 - Default workspace build MUST stay **100% Pure Rust** (no external C/OpenSSL/`liboqs` requirements). Optional container isolation (`bollard`) MUST remain gated behind `--features container` in `agentmesh-cell`.
+- **Embedded Web UI (`crates/agentmesh-cli/src/web/` & `control_api.rs`):** MUST remain embedded via `include_str!` with zero Node.js/npm build dependencies and zero external CDN assets, and MUST enforce constant-time Bearer Token auth on `/api/v1/*` whenever bound to non-loopback addresses.
 
 ---
 

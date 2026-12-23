@@ -15,6 +15,7 @@ O **AgentMesh** é um daemon/sidecar open source, descentralizado e com criptogr
 - **Sentinel Gate em 2 Estágios (*Fail-Closed*):** Toda `ProposedMessage` passa por (1) filtro determinístico `< 5 ms` (segredos, PII, schema/tamanho) e (2) avaliador semântico via LLM (`timeout` 10s). Qualquer falha ou ambiguidade escala para aprovação humana (`EscalateToHuman`).
 - **Tickets de Admissão de 5 Minutos e Revogação Imediata:** `AdmissionTicket`s assinados pelo peer-alvo (renovados a cada 4 min) validados na borda do relay e no daemon. `agentmesh peer revoke` derruba sessões ativas instantaneamente.
 - **Leve e Pronto para VPS:** `< 30 MB` de RAM em repouso, binário estático Linux `musl`, stacks Docker Compose (local multi-nó e VPS + Caddy Auto-TLS) e units `systemd` endurecidas.
+- **Painel Web Local Embutido:** Interface web moderna servida direto pelo `agentmesh daemon` (`http://127.0.0.1:7420`) sem Node.js/CDN, com Dark/Light mode, seletor EN/PT-BR, gestão de peers/convites, fila de aprovações do Sentinel, snippets MCP copiáveis e verificação do audit log (use `--no-ui` para desabilitar em VPS *headless*).
 
 Consulte [`docs/SDD.md`](docs/SDD.md) para a especificação Spec-Driven Development completa.
 

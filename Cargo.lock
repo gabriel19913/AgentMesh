@@ -63,12 +63,15 @@ dependencies = [
  "axum",
  "chrono",
  "clap",
+ "serde",
  "serde_json",
+ "subtle",
  "tokio",
  "toml",
  "tracing",
  "tracing-subscriber",
  "uuid",
+ "zeroize",
 ]
 
 [[package]]

@@ -15,6 +15,7 @@
 - **2-Stage Fail-Closed Sentinel Gate:** Every outgoing `ProposedMessage` passes through (1) a deterministic `< 5 ms` filter (secrets, PII, schema/size) and (2) an independent semantic LLM reviewer (`10s` timeout). Any failure or ambiguity fails closed to `EscalateToHuman`.
 - **5-Minute Admission Tickets & Instant Revocation:** Decentralized target-peer-signed 5-minute `AdmissionTicket`s (auto-renewed every 4 minutes) enforced both at the relay edge and the daemon. Revoking a peer (`agentmesh peer revoke`) drops active sessions immediately.
 - **Lightweight & VPS-Ready:** `< 30 MB` idle RAM, static Linux `musl` binary, Docker Compose stacks (local multi-node & VPS + Caddy Auto-TLS), and hardened `systemd` units.
+- **Embedded Local Web Dashboard:** Clean, zero-dependency Web UI served directly from `agentmesh daemon` (`http://127.0.0.1:7420`) with Dark/Light mode, EN/PT-BR toggle, peer management, invite creation/acceptance, Sentinel approval queue, MCP setup snippets, and audit chain verification (disable with `--no-ui` on headless VPS).
 
 ---
 

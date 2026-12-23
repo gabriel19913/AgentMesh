@@ -1,3 +1,5 @@
+mod control_api;
+
 use agentmesh_core::{
     AgentId, AgentMeshConfig, ApprovalDecision, AuditEvent, PeerRecord, PeerStatus, StorePort,
     TrustTier,
@@ -5,16 +7,15 @@ use agentmesh_core::{
 use agentmesh_crypto::{DEFAULT_INVITE_TTL_HOURS, HybridIdentity, InviteUri, KeyStore};
 use agentmesh_store::SqliteStore;
 use anyhow::{Context, bail};
-use axum::routing::get;
-use axum::{Json, Router};
 use chrono::Utc;
 use clap::{Parser, Subcommand};
-use serde_json::json;
 use std::net::SocketAddr;
 use std::path::PathBuf;
 use std::str::FromStr;
+use std::sync::Arc;
 use tracing::info;
 use uuid::Uuid;
+use zeroize::Zeroizing;
 
 #[derive(Parser, Debug)]
 #[command(
@@ -65,12 +66,14 @@ enum Commands {
         #[command(subcommand)]
         action: AuditCmd,
     },
-    /// Run the AgentMesh daemon (Control API + MCP SSE + Transport)
+    /// Run the AgentMesh daemon (Control API + Local Web Dashboard + Transport)
     Daemon {
         #[arg(long, default_value = "127.0.0.1:7420")]
         bind: SocketAddr,
         #[arg(long)]
         bearer_token_file: Option<PathBuf>,
+        #[arg(long, default_value_t = false)]
+        no_ui: bool,
         #[arg(long, default_value = "pretty")]
         log_format: String,
     },
@@ -279,6 +282,7 @@ async fn main() -> anyhow::Result<()> {
         Commands::Daemon {
             bind,
             bearer_token_file,
+            no_ui,
             log_format,
         } => {
             if log_format == "json" {
@@ -294,20 +298,41 @@ async fn main() -> anyhow::Result<()> {
                 );
             }
 
-            let id = ks.load_identity()?;
-            let agent_id_str = id.agent_id().to_string();
-            let app = Router::new().route(
-                "/healthz",
-                get(move || {
-                    let aid = agent_id_str.clone();
-                    async move { Json(json!({ "status": "ok", "agent_id": aid })) }
-                }),
-            );
+            let bearer_token = match bearer_token_file {
+                Some(path) => {
+                    let raw = std::fs::read_to_string(&path).with_context(|| {
+                        format!("failed reading bearer token file: {}", path.display())
+                    })?;
+                    Some(Arc::new(Zeroizing::new(raw.trim().to_string())))
+                }
+                None => None,
+            };
+
+            let id = Arc::new(ks.load_identity()?);
+            let store_key = ks.derive_store_key()?;
+            let store =
+                SqliteStore::connect_file(&cli.data_dir.join("agentmesh.db"), *store_key).await?;
+            let cfg_text = std::fs::read_to_string(cli.data_dir.join("config.toml"))
+                .context("read config.toml")?;
+            let cfg: AgentMeshConfig = toml::from_str(&cfg_text)?;
+
+            let state = control_api::DaemonState {
+                identity: id.clone(),
+                store,
+                config: Arc::new(cfg),
+                bearer_token,
+            };
+            let app = control_api::build_router(state, !no_ui);
 
             let listener = tokio::net::TcpListener::bind(bind)
                 .await
                 .with_context(|| format!("failed to bind {bind}"))?;
-            info!(%bind, agent_id = %id.agent_id(), "agentmesh daemon listening");
+            info!(
+                %bind,
+                agent_id = %id.agent_id(),
+                ui = !no_ui,
+                "agentmesh daemon listening"
+            );
 
             axum::serve(listener, app)
                 .with_graceful_shutdown(async {
