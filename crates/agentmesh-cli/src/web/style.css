@@ -341,7 +341,10 @@ code, .mono { font-family: var(--mono); font-size: 12.5px; }
 .spec-row dt { font-size: 13px; color: var(--text-secondary); }
 .spec-row dd { margin: 0; font-size: 13px; font-weight: 500; word-break: break-all; }
 
-.split { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 16px; }
+.split { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 16px; align-items: stretch; }
+.split > .panel { display: flex; flex-direction: column; margin-bottom: 0; }
+.split > .panel .form { flex: 1; }
+.split > .panel .form > .btn-primary { margin-top: auto; }
 .stack { display: flex; flex-direction: column; gap: 12px; }
 
 /* Table */
