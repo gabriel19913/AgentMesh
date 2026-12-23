@@ -1,0 +1,66 @@
+# Production VPS stack: Blind Relay + AgentMesh Daemon + Caddy Auto-TLS
+services:
+  caddy:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    depends_on:
+      - relay
+      - daemon
+
+  relay:
+    build:
+      context: ..
+      dockerfile: deploy/Dockerfile
+      target: relay
+    restart: unless-stopped
+    command: ["--bind", "0.0.0.0:8443", "--relay-mode", "public", "--log-format", "json"]
+    read_only: true
+    cap_drop:
+      - ALL
+
+  daemon:
+    build:
+      context: ..
+      dockerfile: deploy/Dockerfile
+      target: daemon
+    restart: unless-stopped
+    ports:
+      - "7421:7421/udp"
+    environment:
+      AGENTMESH_DATA_DIR: /var/lib/agentmesh
+      AGENTMESH_KEYSTORE_PASSPHRASE_FILE: /run/secrets/master_key
+    command:
+      [
+        "--headless",
+        "--data-dir", "/var/lib/agentmesh",
+        "daemon",
+        "--bind", "0.0.0.0:7420",
+        "--bearer-token-file", "/run/secrets/control_token",
+        "--log-format", "json"
+      ]
+    volumes:
+      - daemon_data:/var/lib/agentmesh
+    secrets:
+      - master_key
+      - control_token
+    read_only: true
+    cap_drop:
+      - ALL
+
+volumes:
+  caddy_data:
+  caddy_config:
+  daemon_data:
+
+secrets:
+  master_key:
+    file: /etc/agentmesh/master.key
+  control_token:
+    file: /etc/agentmesh/control.token

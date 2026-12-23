@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "agentmesh": {
+      "command": "agentmesh",
+      "args": ["mcp", "--daemon-url", "http://127.0.0.1:7420"],
+      "env": {
+        "AGENTMESH_DATA_DIR": ".agentmesh"
+      }
+    }
+  }
+}

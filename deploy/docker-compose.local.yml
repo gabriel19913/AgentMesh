@@ -1,0 +1,66 @@
+# Local multi-node test stack: 1 Blind Relay + 2 isolated peers (Alice & Bob)
+services:
+  relay:
+    build:
+      context: ..
+      dockerfile: deploy/Dockerfile
+      target: relay
+    container_name: agentmesh-relay-local
+    ports:
+      - "127.0.0.1:8443:8443"
+
+  alice:
+    build:
+      context: ..
+      dockerfile: deploy/Dockerfile
+      target: daemon
+    container_name: agentmesh-alice
+    depends_on:
+      - relay
+    environment:
+      AGENTMESH_DATA_DIR: /var/lib/agentmesh
+      AGENTMESH_KEYSTORE_PASSPHRASE_FILE: /run/secrets/alice_passphrase
+    ports:
+      - "127.0.0.1:7421:7420"
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    volumes:
+      - alice_data:/var/lib/agentmesh
+    secrets:
+      - alice_passphrase
+    read_only: true
+    cap_drop:
+      - ALL
+
+  bob:
+    build:
+      context: ..
+      dockerfile: deploy/Dockerfile
+      target: daemon
+    container_name: agentmesh-bob
+    depends_on:
+      - relay
+    environment:
+      AGENTMESH_DATA_DIR: /var/lib/agentmesh
+      AGENTMESH_KEYSTORE_PASSPHRASE_FILE: /run/secrets/bob_passphrase
+    ports:
+      - "127.0.0.1:7422:7420"
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    volumes:
+      - bob_data:/var/lib/agentmesh
+    secrets:
+      - bob_passphrase
+    read_only: true
+    cap_drop:
+      - ALL
+
+volumes:
+  alice_data:
+  bob_data:
+
+secrets:
+  alice_passphrase:
+    file: ./local-alice.pass
+  bob_passphrase:
+    file: ./local-bob.pass

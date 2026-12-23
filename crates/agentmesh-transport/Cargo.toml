@@ -1,0 +1,37 @@
+[package]
+name = "agentmesh-transport"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+
+[lints]
+workspace = true
+
+[features]
+default = []
+proptest = ["dep:proptest"]
+
+[dependencies]
+agentmesh-core.workspace = true
+agentmesh-crypto.workspace = true
+async-trait.workspace = true
+chacha20poly1305.workspace = true
+chrono.workspace = true
+futures-util.workspace = true
+hkdf.workspace = true
+ml-kem.workspace = true
+proptest = { workspace = true, optional = true }
+quinn.workspace = true
+rand.workspace = true
+rcgen.workspace = true
+rustls.workspace = true
+serde.workspace = true
+sha2.workspace = true
+snow.workspace = true
+thiserror.workspace = true
+tokio.workspace = true
+tokio-tungstenite.workspace = true
+tokio-util.workspace = true
+tracing.workspace = true
+zeroize.workspace = true

@@ -1,0 +1,24 @@
+[package]
+name = "agentmesh-cell"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+
+[lints]
+workspace = true
+
+[features]
+default = []
+container = ["dep:bollard"]
+
+[dependencies]
+agentmesh-core.workspace = true
+async-trait.workspace = true
+bollard = { workspace = true, optional = true }
+chrono.workspace = true
+serde.workspace = true
+thiserror.workspace = true
+tokio.workspace = true
+tracing.workspace = true
+uuid.workspace = true

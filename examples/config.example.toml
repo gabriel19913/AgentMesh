@@ -1,0 +1,34 @@
+# AgentMesh Example Configuration
+
+[node]
+display_name = "Alice"
+data_dir = ".agentmesh"
+control_bind = "127.0.0.1:7420"
+# Required if control_bind is non-loopback (e.g., on a VPS):
+# bearer_token_file = "/etc/agentmesh/control.token"
+
+[relay]
+url = "wss://relay.yourdomain.com/ws"
+
+[quic]
+enabled = true
+bind_addr = "0.0.0.0:7421"
+# Set on a VPS with public IP/domain for direct P2P QUIC connections:
+# public_addr = "mesh.yourdomain.com:7421"
+
+[cell_llm]
+# Works with Ollama, LM Studio, vLLM, OpenAI, OpenRouter, or Gemini OpenAI-compat
+base_url = "http://127.0.0.1:11434/v1"
+model = "llama3.2"
+# api_key_env = "OPENAI_API_KEY"
+timeout_secs = 30
+
+[sentinel_llm]
+# Can use a separate, fast local model for strict fail-closed egress review
+base_url = "http://127.0.0.1:11434/v1"
+model = "llama3.2"
+timeout_secs = 10
+
+[notifications]
+# Optional webhook notified whenever Sentinel escalates a message to human approval
+# approval_webhook_url = "http://127.0.0.1:9000/hooks/agentmesh"
