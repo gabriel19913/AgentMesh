@@ -56,7 +56,44 @@ code, .mono { font-family: var(--mono); font-size: 12.5px; }
   display: flex;
   flex-direction: column;
   padding: 16px 12px;
+  transition: width 160ms ease;
 }
+
+.sidebar.collapsed {
+  width: 60px;
+  padding: 16px 8px;
+}
+
+.sidebar.collapsed .brand { justify-content: center; padding: 4px 0 18px; }
+.sidebar.collapsed .brand-name,
+.sidebar.collapsed .version-pill,
+.sidebar.collapsed .nav-label,
+.sidebar.collapsed .nav-count,
+.sidebar.collapsed .footer-label { display: none; }
+.sidebar.collapsed .nav-item { justify-content: center; padding: 9px; }
+.sidebar.collapsed .daemon-state { justify-content: center; }
+
+.brand-logo-img {
+  display: block;
+  border-radius: 7px;
+  flex-shrink: 0;
+}
+
+.btn-icon-only {
+  width: 32px;
+  height: 30px;
+  padding: 0;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  background: transparent;
+  color: var(--text-secondary);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background 120ms ease, color 120ms ease, border-color 120ms ease;
+}
+.btn-icon-only:hover { color: var(--text); border-color: var(--border-strong); background: var(--surface-hover); }
 
 .brand {
   display: flex;

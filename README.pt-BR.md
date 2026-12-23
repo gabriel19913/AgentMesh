@@ -53,6 +53,15 @@ Consulte [`docs/SDD.md`](docs/SDD.md) para a especificação Spec-Driven Develop
 
 ---
 
+## Painel Web Local (Dashboard)
+
+Como o AgentMesh se conecta ao **OpenBot**, **OpenMausBot** e **Claude Code** via MCP sem alterar o código-fonte deles, o `agentmesh daemon` inclui um **Painel de Controle Web embutido** em `http://127.0.0.1:7420`:
+
+- **Para que serve:** oferece uma interface visual para acompanhar agentes pareados e seus `TrustTier`s, criar e aceitar convites de uso único, revisar e aprovar/rejeitar mensagens retidas pelo Sentinel Gate, copiar snippets MCP prontos e verificar a integridade da cadeia SHA-256 de auditoria — sem precisar decorar comandos CLI.
+- **Zero peso extra:** embutido diretamente no binário único em Rust (sem Node.js, sem npm, sem CDN externo), com Dark/Light mode, menu lateral retrátil (somente ícones), seletor EN/PT-BR e autenticação Bearer Token obrigatória quando exposto em VPS (pode ser desabilitado com `--no-ui`).
+
+---
+
 ## Pré-requisitos
 
 - **Compilar do código-fonte:** Rust `1.100+` (`rustup`), `git`.
