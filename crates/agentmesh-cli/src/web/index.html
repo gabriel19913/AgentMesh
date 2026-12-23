@@ -155,15 +155,28 @@
             <div class="panel">
               <div class="panel-title" data-i18n="create_invite">Create invite</div>
               <form id="form-create-invite" class="form">
-                <label class="form-group">
+                <div class="form-group">
                   <span data-i18n="col_tier">Trust tier</span>
-                  <select id="inv-tier" class="field">
-                    <option value="friend">Friend</option>
-                    <option value="trusted_partner">Trusted Partner</option>
-                    <option value="colleague">Colleague</option>
-                    <option value="external">External</option>
-                  </select>
-                </label>
+                  <input type="hidden" id="inv-tier" value="friend" />
+                  <div class="tier-grid" id="tier-selector" role="radiogroup" aria-label="Trust tier">
+                    <button type="button" class="tier-opt active" data-tier="friend" role="radio" aria-checked="true">
+                      <span class="tier-name">Friend</span>
+                      <span class="tier-hint">Auto-accept</span>
+                    </button>
+                    <button type="button" class="tier-opt" data-tier="trusted_partner" role="radio" aria-checked="false">
+                      <span class="tier-name">Trusted Partner</span>
+                      <span class="tier-hint">Full trust</span>
+                    </button>
+                    <button type="button" class="tier-opt" data-tier="colleague" role="radio" aria-checked="false">
+                      <span class="tier-name">Colleague</span>
+                      <span class="tier-hint">Approval</span>
+                    </button>
+                    <button type="button" class="tier-opt" data-tier="external" role="radio" aria-checked="false">
+                      <span class="tier-name">External</span>
+                      <span class="tier-hint">Strict gate</span>
+                    </button>
+                  </div>
+                </div>
                 <label class="form-group">
                   <span data-i18n="ttl_hours">Expires in (hours)</span>
                   <input id="inv-ttl" type="number" class="field" value="168" min="1" max="720" />
