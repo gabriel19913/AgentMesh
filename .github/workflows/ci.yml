@@ -31,3 +31,31 @@ jobs:
           targets: x86_64-unknown-linux-musl
       - run: sudo apt-get update && sudo apt-get install -y musl-tools
       - run: cargo build --release --target x86_64-unknown-linux-musl --bin agentmesh --bin agentmesh-relay
+
+  docker-build-and-smoke:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build relay and daemon images
+        run: |
+          docker build -f deploy/Dockerfile --target relay -t agentmesh-relay:ci .
+          docker build -f deploy/Dockerfile --target daemon -t agentmesh-daemon:ci .
+      - name: Smoke test relay container (/healthz)
+        run: |
+          docker run -d --name relay-smoke --read-only --cap-drop ALL -p 127.0.0.1:8443:8443 agentmesh-relay:ci
+          sleep 2
+          curl -fsS http://127.0.0.1:8443/healthz | grep -q '"status":"ok"'
+          docker rm -f relay-smoke
+      - name: Smoke test daemon container (headless init + audit verify)
+        run: |
+          mkdir -p /tmp/am-data /tmp/am-sec
+          chmod 777 /tmp/am-data
+          printf 'ci-test-passphrase' > /tmp/am-sec/master.key
+          docker run --rm --read-only --cap-drop ALL \
+            -v /tmp/am-data:/var/lib/agentmesh \
+            -v /tmp/am-sec/master.key:/run/secrets/master.key:ro \
+            agentmesh-daemon:ci --headless --data-dir /var/lib/agentmesh --passphrase-file /run/secrets/master.key init --name "CI-Node"
+          docker run --rm --read-only --cap-drop ALL \
+            -v /tmp/am-data:/var/lib/agentmesh \
+            -v /tmp/am-sec/master.key:/run/secrets/master.key:ro \
+            agentmesh-daemon:ci --headless --data-dir /var/lib/agentmesh --passphrase-file /run/secrets/master.key audit verify
