@@ -66,18 +66,18 @@ impl KeyStore {
             return Ok(Zeroizing::new(raw.trim().to_string()));
         }
 
-        if !self.headless {
-            if let Ok(entry) = keyring::Entry::new(KEYRING_SERVICE, KEYRING_ACCOUNT) {
-                if let Ok(secret) = entry.get_password() {
-                    return Ok(Zeroizing::new(secret));
-                }
-                // Generate and store a random 256-bit master secret in OS Keychain
-                let mut key_bytes = Zeroizing::new([0u8; 32]);
-                OsRng.fill_bytes(&mut *key_bytes);
-                let secret_hex = Zeroizing::new(hex::encode(&*key_bytes));
-                if entry.set_password(&secret_hex).is_ok() {
-                    return Ok(secret_hex);
-                }
+        if !self.headless
+            && let Ok(entry) = keyring::Entry::new(KEYRING_SERVICE, KEYRING_ACCOUNT)
+        {
+            if let Ok(secret) = entry.get_password() {
+                return Ok(Zeroizing::new(secret));
+            }
+            // Generate and store a random 256-bit master secret in OS Keychain
+            let mut key_bytes = Zeroizing::new([0u8; 32]);
+            OsRng.fill_bytes(&mut *key_bytes);
+            let secret_hex = Zeroizing::new(hex::encode(*key_bytes));
+            if entry.set_password(&secret_hex).is_ok() {
+                return Ok(secret_hex);
             }
         }
 

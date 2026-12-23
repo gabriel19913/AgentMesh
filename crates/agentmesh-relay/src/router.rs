@@ -141,12 +141,11 @@ async fn handle_socket(socket: WebSocket, ip: IpAddr, server: RelayServer) {
                     let _ = send_error(&tx, "INVALID_IDENTITY", "agent_id mismatch").await;
                     break;
                 }
-                if let Some(allowlist) = &server.config.private_allowlist {
-                    if !allowlist.contains(&agent_id) {
-                        let _ =
-                            send_error(&tx, "UNAUTHORIZED", "peer not in relay allowlist").await;
-                        break;
-                    }
+                if let Some(allowlist) = &server.config.private_allowlist
+                    && !allowlist.contains(&agent_id)
+                {
+                    let _ = send_error(&tx, "UNAUTHORIZED", "peer not in relay allowlist").await;
+                    break;
                 }
                 {
                     let mut inner = server.inner.write().await;
@@ -186,7 +185,7 @@ async fn handle_socket(socket: WebSocket, ip: IpAddr, server: RelayServer) {
                 };
 
                 let now = Utc::now().timestamp();
-                let admitted = match &admission {
+                let admitted = match admission.as_ref() {
                     AdmissionProof::Ticket(ticket) => {
                         ticket.issuer_id == to
                             && ticket.subject_id == from

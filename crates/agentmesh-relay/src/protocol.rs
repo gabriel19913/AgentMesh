@@ -27,7 +27,7 @@ pub enum RelayFrame {
     Forward {
         from: AgentId,
         to: AgentId,
-        admission: AdmissionProof,
+        admission: Box<AdmissionProof>,
         opaque_payload: Vec<u8>,
     },
     /// Delivered opaque E2EE payload from `from`.

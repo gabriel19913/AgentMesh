@@ -87,14 +87,14 @@ impl Stage1DeterministicFilter {
 
         // 6. Policy custom blocked patterns
         for pat in &cell.egress_policy.blocked_patterns {
-            if let Ok(re) = Regex::new(pat) {
-                if re.is_match(text) {
-                    return Some(SentinelVerdict::EscalateToHuman {
-                        risk_level: RiskLevel::High,
-                        reason: "Stage 1 deterministic hold: custom policy blocked pattern matched"
-                            .into(),
-                    });
-                }
+            if let Ok(re) = Regex::new(pat)
+                && re.is_match(text)
+            {
+                return Some(SentinelVerdict::EscalateToHuman {
+                    risk_level: RiskLevel::High,
+                    reason: "Stage 1 deterministic hold: custom policy blocked pattern matched"
+                        .into(),
+                });
             }
         }
 
@@ -137,7 +137,7 @@ fn is_valid_luhn(raw: &str) -> bool {
         sum += val;
         double = !double;
     }
-    sum % 10 == 0
+    sum.is_multiple_of(10)
 }
 
 #[cfg(test)]

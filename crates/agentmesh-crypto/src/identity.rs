@@ -152,7 +152,7 @@ impl HybridIdentity {
         let ml_dsa_sk = MlDsaSigningKey::<MlDsa65>::new(&ml_dsa_seed.into());
         let ml_dsa_pk = ml_dsa_sk.verifying_key().to_bytes().to_vec();
 
-        let x25519_sk = X25519StaticSecret::random_from_rng(&mut rng);
+        let x25519_sk = X25519StaticSecret::random_from_rng(rng);
         let x25519_pk = X25519PublicKey::from(&x25519_sk).as_bytes().to_vec();
         let x25519_bytes = x25519_sk.to_bytes();
 

@@ -42,6 +42,7 @@ pub struct SignedInviteProof {
 }
 
 impl InviteUri {
+    #[allow(clippy::too_many_arguments)]
     fn canonical_signing_bytes(
         version: u8,
         peer_id: &AgentId,
