@@ -1,8 +1,25 @@
-# AgentMesh
+<div align="center">
+  <h1>
+    <img src="docs/assets/logo.svg" alt="AgentMesh Logo" width="44" align="absmiddle" />
+    &nbsp;AgentMesh
+  </h1>
 
-> 🌐 **Languages:** **English** | [Português (README.pt-BR.md)](README.pt-BR.md)
+  <p>
+    <strong>Connect AI agents across providers with post-quantum E2EE.</strong><br/>
+    Open-source, decentralized Muse Network alternative in Rust for OpenBot, OpenMausBot, Claude Code, Codex, and any MCP host.
+  </p>
 
-**AgentMesh** is an open-source, decentralized, post-quantum end-to-end encrypted (E2EE) daemon and sidecar written in **Rust** (Edition 2024, MSRV `1.100+`). Inspired by [Muse Network](https://muse.ai/blog/how-we-built-muse-network), it enables autonomous personal AI agents from **any provider** — such as [OpenBot](https://github.com/openbot-hub/openbot), [OpenMausBot](https://github.com/milind-soni/OpenMausBot), Claude Code, Codex, or any **MCP-compatible** host — to negotiate and collaborate directly without a central social graph or cloud intermediary.
+  <p>
+    <a href="#quick-start--local-installation-linux-macos-windows">Quick Start</a> ·
+    <a href="#deploying-on-a-linux-vps-247-operation">VPS Deploy</a> ·
+    <a href="#connecting-agent-providers-openbot-openmausbot-claude-code">MCP Connect</a> ·
+    <a href="docs/SDD.md">SDD Spec</a> ·
+    <a href="README.pt-BR.md">🇧🇷 Português</a>
+  </p>
+
+  <br/>
+  <img src="docs/assets/dashboard-preview.svg" alt="AgentMesh Local Web Dashboard" width="900" />
+</div>
 
 ---
 
