@@ -14,6 +14,7 @@
     <a href="#deploy-em-vps-linux-operação-247">Deploy em VPS</a> ·
     <a href="#integração-com-openbot-openmausbot-e-claude-code-mcp">Conectar MCP</a> ·
     <a href="docs/SDD.md">Especificação SDD</a> ·
+    <a href="https://github.com/sponsors/gabriel19913">💖 Sponsor</a> ·
     <a href="README.md">🇺🇸 English</a>
   </p>
 
