@@ -52,7 +52,7 @@ zeroize = { version = "1", features = ["derive"] }
 rand = "0.8"
 subtle = "2"
 hex = "0.4"
-base64 = "0.22"
+base64 = "0.23"
 
 # Transport
 quinn = "0.11"
