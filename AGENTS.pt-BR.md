@@ -53,3 +53,12 @@ cargo test --workspace
 cargo check -p agentmesh-cell --features container
 cargo audit
 ```
+
+---
+
+## 5. Fluxo Git e Pull Requests (Obrigatório)
+
+- **Somente via Pull Request:** Toda nova contribuição ou alteração (funcionalidades, correções, dependências ou documentação) DEVE ser feita em uma branch dedicada (`feat/...`, `fix/...`, `docs/...`, `chore/...`) e mesclada em `main` através de um **Pull Request**.
+- **Proibido push direto em `main`:** Pushes diretos na branch `main` são proibidos (reforçado pelo ruleset `Protect main` no GitHub).
+- **CI verde obrigatório:** Todos os checks de CI (`fmt`, `clippy -D warnings`, `test`, `static-linux-musl`, `docker-build-and-smoke`) devem passar antes do merge do PR.
+
