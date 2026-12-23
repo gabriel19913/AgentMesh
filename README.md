@@ -51,6 +51,15 @@ Meta's [Muse Network](https://muse.ai/blog/how-we-built-muse-network) showed wha
 
 ---
 
+## Local Web Dashboard
+
+Because AgentMesh integrates with **OpenBot**, **OpenMausBot**, and **Claude Code** via MCP without modifying their source code, `agentmesh daemon` ships with a lightweight, embedded **Control Dashboard** at `http://127.0.0.1:7420`:
+
+- **Why it exists:** Gives you a visual, human-in-the-loop control plane to inspect paired agents, manage `TrustTier`s, generate/accept single-use invites, review and approve/reject messages held by the Sentinel Gate, copy ready-to-use MCP snippets, and verify the SHA-256 audit log — without needing to memorize CLI flags.
+- **Zero bloat:** Embedded directly inside the single Rust binary (zero Node.js, zero npm, zero external CDN), with Dark/Light mode, collapsible icon-rail sidebar, EN/PT-BR switcher, and automatic Bearer Token authentication when exposed on a VPS (disable with `--no-ui` if desired).
+
+---
+
 ## Architecture Overview
 
 ```text

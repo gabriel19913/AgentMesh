@@ -94,6 +94,7 @@ const I18N = {
 let state = {
   lang: localStorage.getItem("am_lang") || "en",
   theme: localStorage.getItem("am_theme") || (window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark"),
+  sidebarCollapsed: localStorage.getItem("am_sidebar") === "collapsed",
   token: localStorage.getItem("am_token") || "",
   peers: [],
   approvals: [],
@@ -105,7 +106,17 @@ function t(key) {
 
 function applyTheme() {
   document.documentElement.setAttribute("data-theme", state.theme);
-  document.getElementById("btn-theme").textContent = state.theme === "dark" ? "Light" : "Dark";
+  const sun = document.getElementById("icon-sun");
+  const moon = document.getElementById("icon-moon");
+  if (sun && moon) {
+    sun.classList.toggle("hidden", state.theme !== "dark");
+    moon.classList.toggle("hidden", state.theme === "dark");
+  }
+}
+
+function applySidebar() {
+  const sb = document.getElementById("sidebar");
+  if (sb) sb.classList.toggle("collapsed", state.sidebarCollapsed);
 }
 
 function applyLang() {
@@ -297,6 +308,12 @@ document.getElementById("btn-theme").addEventListener("click", () => {
   applyTheme();
 });
 
+document.getElementById("btn-sidebar").addEventListener("click", () => {
+  state.sidebarCollapsed = !state.sidebarCollapsed;
+  localStorage.setItem("am_sidebar", state.sidebarCollapsed ? "collapsed" : "expanded");
+  applySidebar();
+});
+
 document.getElementById("btn-lang").addEventListener("click", () => {
   state.lang = state.lang === "en" ? "pt" : "en";
   localStorage.setItem("am_lang", state.lang);
@@ -385,6 +402,7 @@ document.getElementById("btn-save-token").addEventListener("click", () => {
 });
 
 applyTheme();
+applySidebar();
 applyLang();
 refreshAll();
 setInterval(() => {

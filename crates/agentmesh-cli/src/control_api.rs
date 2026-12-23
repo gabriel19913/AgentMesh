@@ -21,6 +21,7 @@ use zeroize::Zeroizing;
 const INDEX_HTML: &str = include_str!("web/index.html");
 const STYLE_CSS: &str = include_str!("web/style.css");
 const APP_JS: &str = include_str!("web/app.js");
+const LOGO_SVG: &str = include_str!("../../../docs/assets/logo.svg");
 
 #[derive(Clone)]
 pub struct DaemonState {
@@ -80,7 +81,8 @@ pub fn build_router(state: DaemonState, serve_ui: bool) -> Router {
         router = router
             .route("/", get(ui_index))
             .route("/assets/style.css", get(ui_css))
-            .route("/assets/app.js", get(ui_js));
+            .route("/assets/app.js", get(ui_js))
+            .route("/assets/logo.svg", get(ui_logo));
     }
 
     router.with_state(state)
@@ -105,6 +107,10 @@ async fn ui_js() -> impl IntoResponse {
         )],
         APP_JS,
     )
+}
+
+async fn ui_logo() -> impl IntoResponse {
+    ([(header::CONTENT_TYPE, "image/svg+xml")], LOGO_SVG)
 }
 
 async fn healthz(State(state): State<DaemonState>) -> impl IntoResponse {
