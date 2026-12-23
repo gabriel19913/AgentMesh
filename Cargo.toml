@@ -68,7 +68,7 @@ toml = "0.8"
 url = "2"
 uuid = { version = "1", features = ["v4", "serde"] }
 chrono = { version = "0.4", features = ["serde"] }
-sqlx = { version = "0.8", features = ["runtime-tokio", "sqlite", "macros", "migrate"] }
+sqlx = { version = "0.9", features = ["runtime-tokio", "sqlite", "macros", "migrate"] }
 keyring = "3"
 clap = { version = "4", features = ["derive", "env"] }
 axum = { version = "0.8", features = ["ws", "json"] }
