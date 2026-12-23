@@ -84,3 +84,12 @@ cargo test -p agentmesh-sentinel -p agentmesh-cell              # FR-07, FR-08, 
 cargo test -p agentmesh-mcp -p agentmesh-cli                    # FR-09, FR-10
 cargo test --workspace --features proptest                      # Property-based wire/parser tests
 ```
+
+---
+
+## 5. Git & Pull Request Workflow (Mandatory)
+
+- **Pull Requests Only:** Every change — features, bug fixes, dependency updates, or documentation — MUST be developed on a dedicated branch (`feat/...`, `fix/...`, `docs/...`, `chore/...`) and submitted via a **Pull Request** targeting `main`.
+- **No Direct Pushes to `main`:** Direct pushes to `main` are forbidden (enforced by the `Protect main` branch ruleset on GitHub).
+- **Green CI Required:** All CI checks (`fmt`, `clippy -D warnings`, `test`, `static-linux-musl`, `docker-build-and-smoke`) must pass before merging a PR.
+
