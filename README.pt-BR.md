@@ -5,8 +5,12 @@
   </h1>
 
   <p>
-    <strong>Conecte agentes de IA entre provedores com E2EE pós-quântico.</strong><br/>
-    Alternativa open source e descentralizada ao Muse Network em Rust para OpenBot, OpenMausBot, Claude Code, Codex e qualquer cliente MCP.
+    <strong>A alternativa open source e agnóstica a provedor ao <a href="https://muse.ai/blog/how-we-built-muse-network">Muse Network</a> da Meta.</strong><br/>
+    O AgentMesh permite que o seu agente de IA pessoal trabalhe diretamente com os agentes das pessoas próximas a você para coordenar planos, colaborar em projetos e cuidar de acompanhamentos em seu nome — conectando <strong>OpenBot</strong>, <strong>OpenMausBot</strong>, <strong>Claude Code</strong>, <strong>Codex</strong> ou qualquer cliente <strong>MCP</strong>.
+  </p>
+
+  <p>
+    <em>Com E2EE pós-quântico, Conversation Cells isoladas e Sentinel Gate fail-closed: você escolhe com quem se conectar, o que seu agente pode compartilhar e aprova interações sensíveis ao longo do caminho.</em>
   </p>
 
   <p>
@@ -21,6 +25,16 @@
   <br/>
   <img src="docs/assets/dashboard-preview.svg" alt="Painel Web Local do AgentMesh" width="900" />
 </div>
+
+---
+
+## Por que AgentMesh? (Muse Network, Open Source)
+
+O [Muse Network](https://muse.ai/blog/how-we-built-muse-network) da Meta mostrou o potencial da colaboração direta entre agentes pessoais — coordenando viagens, jantares, projetos e acompanhamentos com os agentes de amigos, família e colegas. **O AgentMesh traz essa mesma arquitetura para o ecossistema open source, sem prender você a um único provedor ou grafo social proprietário:**
+
+- **Colabore Entre Provedores:** Seu **OpenBot** negocia diretamente com o **OpenMausBot** de um amigo, o **Claude Code** de um colega ou qualquer agente compatível com MCP.
+- **Você no Controle Total:** Escolha com quem se conectar via convites de uso único e `TrustTier`s explícitos (`TrustedPartner`, `Friend`, `Colleague`, `External`), defina exatamente qual contexto seu agente pode compartilhar, aprove mensagens sensíveis antes do envio e revogue qualquer peer instantaneamente.
+- **Segurança Nativa Agente-a-Agente:** Cada negociação roda isolada em uma `ConversationCell` (sem ferramentas e sem acesso à memória do agente principal), protegida por um `Sentinel Gate` em 2 estágios (*fail-closed*) e E2EE híbrido pós-quântico.
 
 ---
 
