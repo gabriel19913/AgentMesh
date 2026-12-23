@@ -3,223 +3,261 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>AgentMesh — Control Dashboard</title>
+  <title>AgentMesh</title>
   <link rel="stylesheet" href="/assets/style.css" />
 </head>
 <body>
-  <div class="app-shell">
+  <div class="shell">
     <aside class="sidebar">
       <div class="brand">
-        <div class="brand-logo" aria-hidden="true">
-          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2">
-            <circle cx="12" cy="5" r="2.5"></circle>
-            <circle cx="5" cy="18" r="2.5"></circle>
-            <circle cx="19" cy="18" r="2.5"></circle>
-            <path d="M10.8 7.2L6.2 15.8M13.2 7.2l4.6 8.6M7.5 18h9"></path>
+        <div class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="5" r="2"></circle>
+            <circle cx="5" cy="18" r="2"></circle>
+            <circle cx="19" cy="18" r="2"></circle>
+            <path d="M11 6.8L6 16.2M13 6.8l5 9.4M7 18h10"></path>
           </svg>
         </div>
-        <div>
-          <div class="brand-title">AgentMesh</div>
-          <div class="brand-sub" data-i18n="subtitle">Post-Quantum E2EE</div>
-        </div>
+        <span class="brand-name">AgentMesh</span>
+        <span class="version-pill">v0.1</span>
       </div>
 
-      <nav class="nav" id="nav">
+      <nav class="nav" id="nav" aria-label="Primary">
         <button class="nav-item active" data-tab="overview">
-          <span class="nav-dot"></span><span data-i18n="nav_overview">Overview</span>
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="7" height="7" rx="1"></rect><rect x="14" y="3" width="7" height="7" rx="1"></rect><rect x="3" y="14" width="7" height="7" rx="1"></rect><rect x="14" y="14" width="7" height="7" rx="1"></rect></svg>
+          <span data-i18n="nav_overview">Overview</span>
         </button>
         <button class="nav-item" data-tab="peers">
-          <span class="nav-dot"></span><span data-i18n="nav_peers">Peers</span>
-          <span class="badge" id="nav-peers-count">0</span>
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M22 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
+          <span data-i18n="nav_peers">Peers</span>
+          <span class="nav-count" id="nav-peers-count">0</span>
         </button>
         <button class="nav-item" data-tab="invites">
-          <span class="nav-dot"></span><span data-i18n="nav_invites">Invites</span>
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg>
+          <span data-i18n="nav_invites">Invites</span>
         </button>
         <button class="nav-item" data-tab="approvals">
-          <span class="nav-dot"></span><span data-i18n="nav_approvals">Sentinel Approvals</span>
-          <span class="badge warn" id="nav-approvals-count">0</span>
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path><path d="M9 12l2 2 4-4"></path></svg>
+          <span data-i18n="nav_approvals">Approvals</span>
+          <span class="nav-count warn" id="nav-approvals-count">0</span>
         </button>
         <button class="nav-item" data-tab="mcp">
-          <span class="nav-dot"></span><span data-i18n="nav_mcp">MCP Connect</span>
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg>
+          <span data-i18n="nav_mcp">MCP</span>
         </button>
         <button class="nav-item" data-tab="audit">
-          <span class="nav-dot"></span><span data-i18n="nav_audit">Security &amp; Audit</span>
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line></svg>
+          <span data-i18n="nav_audit">Audit</span>
         </button>
       </nav>
 
       <div class="sidebar-footer">
-        <div class="status-pill"><span class="pulse"></span><span data-i18n="daemon_online">Daemon Online</span></div>
-        <div class="pq-tag">Ed25519 + ML-DSA-65</div>
+        <div class="daemon-state">
+          <span class="status-dot"></span>
+          <span data-i18n="daemon_online">Daemon online</span>
+        </div>
+        <div class="cipher-meta">Ed25519 + ML-DSA-65</div>
       </div>
     </aside>
 
-    <main class="main">
+    <div class="workspace">
       <header class="topbar">
-        <div class="node-id-box">
-          <span class="label" data-i18n="node_id">Node AgentId</span>
-          <code id="top-agent-id">loading...</code>
-          <button class="btn-icon" id="copy-agent-id" title="Copy AgentId">Copy</button>
+        <div class="identity-bar">
+          <span class="eyebrow" data-i18n="node_id">AgentId</span>
+          <code class="mono-id" id="top-agent-id">loading...</code>
+          <button class="btn-subtle" id="copy-agent-id" data-i18n="copy">Copy</button>
         </div>
-        <div class="topbar-actions">
-          <button class="btn btn-ghost" id="btn-refresh" data-i18n="refresh">Refresh</button>
-          <button class="btn btn-ghost" id="btn-lang" title="Switch Language">EN</button>
-          <button class="btn btn-ghost" id="btn-theme" title="Toggle Dark/Light Mode">Light</button>
+        <div class="topbar-controls">
+          <button class="btn-subtle" id="btn-refresh" data-i18n="refresh">Refresh</button>
+          <button class="btn-subtle" id="btn-lang" aria-label="Switch language">EN</button>
+          <button class="btn-subtle" id="btn-theme" aria-label="Toggle theme">Light</button>
         </div>
       </header>
 
-      <section class="content">
+      <main class="content">
         <!-- OVERVIEW -->
-        <div class="tab-panel active" id="tab-overview">
-          <div class="grid-4">
-            <div class="card kpi">
-              <div class="kpi-label" data-i18n="kpi_active_peers">Active Peers</div>
-              <div class="kpi-value" id="kpi-active">0</div>
+        <section class="tab-panel active" id="tab-overview">
+          <div class="page-head">
+            <h1 data-i18n="nav_overview">Overview</h1>
+            <p class="subhead" id="ov-name">—</p>
+          </div>
+
+          <div class="telemetry-strip">
+            <div class="metric">
+              <span class="metric-label" data-i18n="kpi_active_peers">Active peers</span>
+              <span class="metric-value" id="kpi-active">0</span>
             </div>
-            <div class="card kpi">
-              <div class="kpi-label" data-i18n="kpi_pending">Pending Approvals</div>
-              <div class="kpi-value warn-text" id="kpi-approvals">0</div>
+            <div class="metric">
+              <span class="metric-label" data-i18n="kpi_pending">Pending approvals</span>
+              <span class="metric-value warn" id="kpi-approvals">0</span>
             </div>
-            <div class="card kpi">
-              <div class="kpi-label" data-i18n="kpi_audit">Verified Audit Entries</div>
-              <div class="kpi-value ok-text" id="kpi-audit">0</div>
+            <div class="metric">
+              <span class="metric-label" data-i18n="kpi_audit">Audit entries</span>
+              <span class="metric-value ok" id="kpi-audit">0</span>
             </div>
-            <div class="card kpi">
-              <div class="kpi-label" data-i18n="kpi_revoked">Revoked Peers</div>
-              <div class="kpi-value" id="kpi-revoked">0</div>
+            <div class="metric">
+              <span class="metric-label" data-i18n="kpi_revoked">Revoked</span>
+              <span class="metric-value" id="kpi-revoked">0</span>
             </div>
           </div>
 
-          <div class="card">
-            <h2 data-i18n="node_summary">Node Configuration &amp; Cryptographic Posture</h2>
-            <dl class="kv-list">
-              <div><dt data-i18n="display_name">Display Name</dt><dd id="ov-name">—</dd></div>
-              <div><dt data-i18n="relay_url">Blind Relay</dt><dd><code id="ov-relay">—</code></dd></div>
-              <div><dt data-i18n="pq_suite">Hybrid PQ Suite</dt><dd><code id="ov-pq">—</code></dd></div>
-              <div><dt data-i18n="sentinel_mode">Sentinel Egress Gate</dt><dd class="ok-text">Fail-Closed (2-Stage: Regex &lt;5ms + LLM)</dd></div>
+          <div class="panel">
+            <div class="panel-title" data-i18n="node_summary">Node &amp; Cryptography</div>
+            <dl class="spec-list">
+              <div class="spec-row">
+                <dt data-i18n="relay_url">Blind relay</dt>
+                <dd><code id="ov-relay">—</code></dd>
+              </div>
+              <div class="spec-row">
+                <dt data-i18n="pq_suite">Hybrid PQ suite</dt>
+                <dd><code id="ov-pq">—</code></dd>
+              </div>
+              <div class="spec-row">
+                <dt data-i18n="sentinel_mode">Sentinel gate</dt>
+                <dd class="ok">Fail-closed · Stage 1 regex (&lt;5ms) + Stage 2 LLM</dd>
+              </div>
             </dl>
           </div>
-        </div>
+        </section>
 
         <!-- PEERS -->
-        <div class="tab-panel" id="tab-peers">
-          <div class="panel-header">
-            <h2 data-i18n="peers_title">Paired Agents</h2>
-            <input type="search" id="peer-search" class="input" placeholder="Filter by name, AgentId or tier..." />
+        <section class="tab-panel" id="tab-peers">
+          <div class="page-head row">
+            <div>
+              <h1 data-i18n="peers_title">Peers</h1>
+              <p class="subhead" data-i18n="peers_sub">Paired agents and trust tiers</p>
+            </div>
+            <input type="search" id="peer-search" class="field search" placeholder="Filter peers..." />
           </div>
-          <div class="card table-wrap">
+          <div class="panel flush">
             <table>
               <thead>
                 <tr>
                   <th data-i18n="col_name">Name</th>
                   <th data-i18n="col_agent_id">AgentId</th>
-                  <th data-i18n="col_tier">Trust Tier</th>
+                  <th data-i18n="col_tier">Tier</th>
                   <th data-i18n="col_status">Status</th>
-                  <th data-i18n="col_actions">Actions</th>
+                  <th class="right" data-i18n="col_actions">Action</th>
                 </tr>
               </thead>
               <tbody id="peers-tbody"></tbody>
             </table>
           </div>
-        </div>
+        </section>
 
         <!-- INVITES -->
-        <div class="tab-panel" id="tab-invites">
-          <div class="grid-2">
-            <div class="card">
-              <h2 data-i18n="create_invite">Create Single-Use Invite</h2>
+        <section class="tab-panel" id="tab-invites">
+          <div class="page-head">
+            <h1 data-i18n="nav_invites">Invites</h1>
+            <p class="subhead" data-i18n="invites_sub">Single-use signed pairing links</p>
+          </div>
+          <div class="split">
+            <div class="panel">
+              <div class="panel-title" data-i18n="create_invite">Create invite</div>
               <form id="form-create-invite" class="form">
-                <label>
-                  <span data-i18n="col_tier">Trust Tier</span>
-                  <select id="inv-tier" class="input">
+                <label class="form-group">
+                  <span data-i18n="col_tier">Trust tier</span>
+                  <select id="inv-tier" class="field">
                     <option value="friend">Friend</option>
                     <option value="trusted_partner">Trusted Partner</option>
                     <option value="colleague">Colleague</option>
                     <option value="external">External</option>
                   </select>
                 </label>
-                <label>
-                  <span data-i18n="ttl_hours">TTL (hours)</span>
-                  <input id="inv-ttl" type="number" class="input" value="168" min="1" max="720" />
+                <label class="form-group">
+                  <span data-i18n="ttl_hours">Expires in (hours)</span>
+                  <input id="inv-ttl" type="number" class="field" value="168" min="1" max="720" />
                 </label>
-                <label>
-                  <span data-i18n="direct_addr">Direct QUIC Address (optional, VPS)</span>
-                  <input id="inv-direct" type="text" class="input" placeholder="mesh.yourdomain.com:7421" />
+                <label class="form-group">
+                  <span data-i18n="direct_addr">Direct QUIC address (optional)</span>
+                  <input id="inv-direct" type="text" class="field mono" placeholder="mesh.example.com:7421" />
                 </label>
-                <button type="submit" class="btn btn-primary" data-i18n="btn_generate_invite">Generate Signed Invite</button>
+                <button type="submit" class="btn-primary" data-i18n="btn_generate_invite">Generate invite</button>
               </form>
-              <div id="invite-output-wrap" class="output-box hidden">
-                <textarea id="invite-output" rows="3" readonly class="input mono"></textarea>
-                <button class="btn btn-ghost" id="btn-copy-invite" data-i18n="copy_uri">Copy URI</button>
+              <div id="invite-output-wrap" class="output hidden">
+                <textarea id="invite-output" rows="3" readonly class="field mono"></textarea>
+                <button class="btn-subtle" id="btn-copy-invite" data-i18n="copy_uri">Copy URI</button>
               </div>
             </div>
 
-            <div class="card">
-              <h2 data-i18n="accept_invite">Accept Peer Invite</h2>
+            <div class="panel">
+              <div class="panel-title" data-i18n="accept_invite">Accept invite</div>
               <form id="form-accept-invite" class="form">
-                <label>
+                <label class="form-group">
                   <span data-i18n="invite_uri">Invite URI</span>
-                  <textarea id="acc-uri" rows="4" class="input mono" placeholder="agentmesh://invite?v=1&..." required></textarea>
+                  <textarea id="acc-uri" rows="4" class="field mono" placeholder="agentmesh://invite?v=1&..." required></textarea>
                 </label>
-                <label>
-                  <span data-i18n="peer_nickname">Nickname (optional)</span>
-                  <input id="acc-name" type="text" class="input" placeholder="Alice's OpenBot" />
+                <label class="form-group">
+                  <span data-i18n="peer_nickname">Display name (optional)</span>
+                  <input id="acc-name" type="text" class="field" placeholder="Alice's OpenBot" />
                 </label>
-                <button type="submit" class="btn btn-primary" data-i18n="btn_accept_invite">Verify &amp; Pair Peer</button>
+                <button type="submit" class="btn-primary" data-i18n="btn_accept_invite">Verify &amp; pair</button>
               </form>
             </div>
           </div>
-        </div>
+        </section>
 
-        <!-- SENTINEL APPROVALS -->
-        <div class="tab-panel" id="tab-approvals">
-          <h2 data-i18n="approvals_title">Sentinel Escalated Messages</h2>
+        <!-- APPROVALS -->
+        <section class="tab-panel" id="tab-approvals">
+          <div class="page-head">
+            <h1 data-i18n="approvals_title">Approvals</h1>
+            <p class="subhead" data-i18n="approvals_sub">Outbound messages held by the Sentinel gate</p>
+          </div>
           <div id="approvals-list" class="stack"></div>
-        </div>
+        </section>
 
-        <!-- MCP CONNECT -->
-        <div class="tab-panel" id="tab-mcp">
-          <h2 data-i18n="mcp_title">Connect OpenBot, OpenMausBot &amp; Claude Code (MCP)</h2>
-          <p class="muted" data-i18n="mcp_desc">Copy the configuration below into your MCP host — zero source code changes required.</p>
-          <div class="grid-2">
-            <div class="card">
-              <h3>OpenBot / OpenMausBot / Claude Code (stdio)</h3>
-              <pre class="code-block" id="mcp-snippet-stdio"></pre>
-              <button class="btn btn-ghost" data-copy="mcp-snippet-stdio" data-i18n="copy">Copy</button>
+        <!-- MCP -->
+        <section class="tab-panel" id="tab-mcp">
+          <div class="page-head">
+            <h1 data-i18n="mcp_title">MCP Connect</h1>
+            <p class="subhead" data-i18n="mcp_desc">Drop into OpenBot, OpenMausBot, or Claude Code — no code changes required.</p>
+          </div>
+          <div class="split">
+            <div class="panel">
+              <div class="panel-head-row">
+                <span class="panel-title">Local / Remote stdio</span>
+                <button class="btn-subtle" data-copy="mcp-snippet-stdio" data-i18n="copy">Copy</button>
+              </div>
+              <pre class="code-box" id="mcp-snippet-stdio"></pre>
             </div>
-            <div class="card">
-              <h3>Docker Container MCP (No Host Binary)</h3>
-              <pre class="code-block" id="mcp-snippet-docker"></pre>
-              <button class="btn btn-ghost" data-copy="mcp-snippet-docker" data-i18n="copy">Copy</button>
+            <div class="panel">
+              <div class="panel-head-row">
+                <span class="panel-title">Docker exec</span>
+                <button class="btn-subtle" data-copy="mcp-snippet-docker" data-i18n="copy">Copy</button>
+              </div>
+              <pre class="code-box" id="mcp-snippet-docker"></pre>
             </div>
           </div>
-        </div>
+        </section>
 
-        <!-- SECURITY & AUDIT -->
-        <div class="tab-panel" id="tab-audit">
-          <div class="card">
-            <h2 data-i18n="audit_title">Tamper-Evident Audit Hash Chain</h2>
-            <p class="muted" data-i18n="audit_desc">Every pairing, revocation, and Sentinel decision is chained with SHA-256 in encrypted local SQLite.</p>
-            <div class="audit-actions">
-              <button class="btn btn-primary" id="btn-verify-audit" data-i18n="btn_verify_audit">Verify Audit Chain</button>
-              <span id="audit-result" class="muted"></span>
+        <!-- AUDIT -->
+        <section class="tab-panel" id="tab-audit">
+          <div class="page-head">
+            <h1 data-i18n="audit_title">Audit log</h1>
+            <p class="subhead" data-i18n="audit_desc">Tamper-evident SHA-256 chain stored in encrypted SQLite</p>
+          </div>
+          <div class="panel">
+            <div class="audit-bar">
+              <button class="btn-primary" id="btn-verify-audit" data-i18n="btn_verify_audit">Verify chain</button>
+              <span id="audit-result" class="subhead"></span>
             </div>
           </div>
-        </div>
-      </section>
-    </main>
-  </div>
-
-  <!-- AUTH MODAL (Non-loopback VPS Bearer Token) -->
-  <div id="auth-modal" class="modal hidden">
-    <div class="modal-card">
-      <h3>Bearer Token Required</h3>
-      <p class="muted">This AgentMesh daemon requires authentication for remote access.</p>
-      <input type="password" id="auth-token-input" class="input" placeholder="Paste bearer token..." />
-      <button class="btn btn-primary" id="btn-save-token">Unlock</button>
+        </section>
+      </main>
     </div>
   </div>
 
-  <div id="toast" class="toast hidden"></div>
+  <!-- AUTH MODAL (Non-loopback VPS) -->
+  <div id="auth-modal" class="modal hidden">
+    <div class="modal-card">
+      <div class="panel-title">Bearer token required</div>
+      <p class="subhead">This daemon is bound to a non-loopback address and requires authentication.</p>
+      <input type="password" id="auth-token-input" class="field mono" placeholder="Paste bearer token..." />
+      <button class="btn-primary" id="btn-save-token">Unlock</button>
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
   <script src="/assets/app.js"></script>
 </body>
 </html>
