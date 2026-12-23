@@ -178,7 +178,7 @@ function renderPeers() {
   });
 
   if (!filtered.length) {
-    tbody.innerHTML = `<tr><td colspan="5" class="muted">${t("no_peers")}</td></tr>`;
+    tbody.innerHTML = `<tr><td colspan="5" class="subhead">${t("no_peers")}</td></tr>`;
     return;
   }
 
@@ -187,11 +187,11 @@ function renderPeers() {
       (p) => `<tr>
         <td>${escapeHtml(p.display_name || "—")}</td>
         <td><code>${escapeHtml(p.agent_id.slice(0, 22))}...</code></td>
-        <td><span class="pill">${escapeHtml(p.trust_tier)}</span></td>
-        <td><span class="pill ${p.status}">${escapeHtml(p.status)}</span></td>
-        <td>${
+        <td><span class="tag">${escapeHtml(p.trust_tier)}</span></td>
+        <td><span class="tag ${p.status}">${escapeHtml(p.status)}</span></td>
+        <td class="right">${
           p.status === "active"
-            ? `<button class="btn btn-danger" onclick="revokePeer('${escapeHtml(p.agent_id)}')">Revoke</button>`
+            ? `<button class="btn-danger" onclick="revokePeer('${escapeHtml(p.agent_id)}')">Revoke</button>`
             : "—"
         }</td>
       </tr>`
@@ -202,20 +202,20 @@ function renderPeers() {
 function renderApprovals() {
   const wrap = document.getElementById("approvals-list");
   if (!state.approvals.length) {
-    wrap.innerHTML = `<div class="card muted">${t("no_approvals")}</div>`;
+    wrap.innerHTML = `<div class="panel subhead">${t("no_approvals")}</div>`;
     return;
   }
   wrap.innerHTML = state.approvals
     .map(
-      (a) => `<div class="card">
-        <div class="panel-header">
-          <strong>Risk: ${escapeHtml(a.risk_level)} — ${escapeHtml(a.reason)}</strong>
+      (a) => `<div class="panel">
+        <div class="panel-head-row">
+          <strong>${escapeHtml(a.risk_level)} · ${escapeHtml(a.reason)}</strong>
           <code>${escapeHtml(a.peer_id.slice(0, 18))}...</code>
         </div>
-        <pre class="code-block">${escapeHtml(a.proposed_text)}</pre>
-        <div style="display:flex;gap:8px;margin-top:10px;">
-          <button class="btn btn-primary" onclick="resolveApproval('${escapeHtml(a.approval_id)}','approve')">Approve</button>
-          <button class="btn btn-danger" onclick="resolveApproval('${escapeHtml(a.approval_id)}','reject')">Reject</button>
+        <pre class="code-box">${escapeHtml(a.proposed_text)}</pre>
+        <div style="display:flex;gap:8px;margin-top:12px;">
+          <button class="btn-primary" onclick="resolveApproval('${escapeHtml(a.approval_id)}','approve')">Approve</button>
+          <button class="btn-danger" onclick="resolveApproval('${escapeHtml(a.approval_id)}','reject')">Reject</button>
         </div>
       </div>`
     )
