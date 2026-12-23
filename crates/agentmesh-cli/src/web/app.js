@@ -20,6 +20,9 @@ const I18N = {
     pq_suite: "Hybrid PQ Suite",
     sentinel_mode: "Sentinel Egress Gate",
     peers_title: "Paired Agents",
+    peers_sub: "Paired agents and trust tiers",
+    invites_sub: "Single-use signed pairing links",
+    approvals_sub: "Outbound messages held by the Sentinel gate",
     col_name: "Name",
     col_agent_id: "AgentId",
     col_tier: "Trust Tier",
@@ -65,6 +68,9 @@ const I18N = {
     pq_suite: "Suíte Híbrida PQ",
     sentinel_mode: "Sentinel Egress Gate",
     peers_title: "Agentes Pareados",
+    peers_sub: "Agentes pareados e níveis de confiança",
+    invites_sub: "Links assinados de pareamento de uso único",
+    approvals_sub: "Mensagens retidas pelo Sentinel Gate aguardando decisão",
     col_name: "Nome",
     col_agent_id: "AgentId",
     col_tier: "Trust Tier",
@@ -331,6 +337,18 @@ document.getElementById("copy-agent-id").addEventListener("click", () => {
 });
 
 document.getElementById("peer-search").addEventListener("input", renderPeers);
+
+document.getElementById("tier-selector").addEventListener("click", (e) => {
+  const btn = e.target.closest(".tier-opt");
+  if (!btn) return;
+  document.querySelectorAll(".tier-opt").forEach((b) => {
+    b.classList.remove("active");
+    b.setAttribute("aria-checked", "false");
+  });
+  btn.classList.add("active");
+  btn.setAttribute("aria-checked", "true");
+  document.getElementById("inv-tier").value = btn.dataset.tier;
+});
 
 document.getElementById("form-create-invite").addEventListener("submit", async (e) => {
   e.preventDefault();
