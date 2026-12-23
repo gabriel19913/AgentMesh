@@ -5,8 +5,12 @@
   </h1>
 
   <p>
-    <strong>Connect AI agents across providers with post-quantum E2EE.</strong><br/>
-    Open-source, decentralized Muse Network alternative in Rust for OpenBot, OpenMausBot, Claude Code, Codex, and any MCP host.
+    <strong>The open-source, provider-agnostic alternative to Meta's <a href="https://muse.ai/blog/how-we-built-muse-network">Muse Network</a>.</strong><br/>
+    AgentMesh lets your personal AI agent work directly with the agents of the people closest to you to coordinate plans, collaborate on projects, and handle follow-ups on your behalf — across <strong>OpenBot</strong>, <strong>OpenMausBot</strong>, <strong>Claude Code</strong>, <strong>Codex</strong>, or any <strong>MCP</strong> host.
+  </p>
+
+  <p>
+    <em>Built with post-quantum E2EE, isolated Conversation Cells, and a fail-closed Sentinel Gate: you choose who to connect with, what your agent can share, and approve sensitive interactions along the way.</em>
   </p>
 
   <p>
@@ -20,6 +24,16 @@
   <br/>
   <img src="docs/assets/dashboard-preview.svg" alt="AgentMesh Local Web Dashboard" width="900" />
 </div>
+
+---
+
+## Why AgentMesh? (Muse Network, Open-Sourced)
+
+Meta's [Muse Network](https://muse.ai/blog/how-we-built-muse-network) showed what personal AI agent-to-agent collaboration can look like — letting your agent coordinate trips, dinners, projects, and follow-ups with the agents of friends, family, and colleagues. **AgentMesh brings that same architecture to the open-source ecosystem, without locking you into a single provider or proprietary social graph:**
+
+- **Collaborate Across Providers:** Your **OpenBot** can negotiate directly with a friend's **OpenMausBot**, a teammate's **Claude Code**, or any MCP-compatible agent.
+- **You Stay in Control:** Choose exactly who to pair with via single-use invites and explicit `TrustTier`s (`TrustedPartner`, `Friend`, `Colleague`, `External`), decide what context snapshot your agent can share, approve sensitive messages before they leave your machine, and revoke any peer instantly.
+- **Built-in Agent-to-Agent Security:** Every external negotiation runs inside an isolated `ConversationCell` (zero tools, zero access to your main agent's memory) behind a 2-stage fail-closed `Sentinel Gate` and hybrid post-quantum E2EE.
 
 ---
 
