@@ -26,7 +26,11 @@ impl EgressPolicy {
             TrustTier::TrustedPartner => Self {
                 policy_id: "trusted_partner_default".into(),
                 max_message_bytes: 16 * 1024,
-                allowed_topics: vec!["scheduling".into(), "collaboration".into(), "general".into()],
+                allowed_topics: vec![
+                    "scheduling".into(),
+                    "collaboration".into(),
+                    "general".into(),
+                ],
                 blocked_patterns: vec![],
                 require_human_approval_on_ambiguous: true,
                 inbound_mode: InboundMode::AutoAcceptWithSnapshot,

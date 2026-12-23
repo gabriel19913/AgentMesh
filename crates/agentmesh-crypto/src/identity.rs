@@ -2,10 +2,12 @@ use crate::error::{CryptoError, Result};
 use agentmesh_core::AgentId;
 use base64::Engine;
 use base64::engine::general_purpose::URL_SAFE_NO_PAD;
-use ed25519_dalek::{Signature as Ed25519Sig, Signer as _, SigningKey, Verifier as _, VerifyingKey};
+use ed25519_dalek::{
+    Signature as Ed25519Sig, Signer as _, SigningKey, Verifier as _, VerifyingKey,
+};
 use ml_dsa::{
-    KeyExport as _, KeyInit as _, Keypair as _, MlDsa65, Signer as _, SigningKey as MlDsaSigningKey,
-    Verifier as _, VerifyingKey as MlDsaVerifyingKey,
+    KeyExport as _, KeyInit as _, Keypair as _, MlDsa65, Signer as _,
+    SigningKey as MlDsaSigningKey, Verifier as _, VerifyingKey as MlDsaVerifyingKey,
 };
 use ml_kem::{Kem, MlKem768};
 use rand::rngs::OsRng;
@@ -259,10 +261,18 @@ mod tests {
         assert!(id.public_bundle().verify(domain, msg, &sig).is_ok());
 
         // Tampered message must fail
-        assert!(id.public_bundle().verify(domain, b"tampered", &sig).is_err());
+        assert!(
+            id.public_bundle()
+                .verify(domain, b"tampered", &sig)
+                .is_err()
+        );
 
         // Tampered domain must fail
-        assert!(id.public_bundle().verify(b"other-domain", msg, &sig).is_err());
+        assert!(
+            id.public_bundle()
+                .verify(b"other-domain", msg, &sig)
+                .is_err()
+        );
 
         // Tampered Ed25519 signature must fail
         let mut bad_ed = sig.clone();

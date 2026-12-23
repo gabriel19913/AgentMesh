@@ -142,8 +142,8 @@ impl KeyStore {
         let pass = self.load_passphrase()?;
         let data = fs::read(&self.keystore_path)
             .map_err(|e| CryptoError::KeyStoreError(format!("read keystore: {e}")))?;
-        let file_obj: EncryptedKeystoreFile = serde_json::from_slice(&data)
-            .map_err(|e| CryptoError::Serialization(e.to_string()))?;
+        let file_obj: EncryptedKeystoreFile =
+            serde_json::from_slice(&data).map_err(|e| CryptoError::Serialization(e.to_string()))?;
 
         let key = Self::derive_key(&pass, &file_obj.salt)?;
         let cipher = XChaCha20Poly1305::new(key.as_ref().into());

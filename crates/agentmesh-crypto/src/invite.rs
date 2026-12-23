@@ -191,9 +191,7 @@ impl InviteUri {
             ));
         }
         if public_bundle.fingerprint_hex() != fingerprint {
-            return Err(CryptoError::InvalidInvite(
-                "fingerprint mismatch".into(),
-            ));
+            return Err(CryptoError::InvalidInvite("fingerprint mismatch".into()));
         }
 
         let signature = HybridSignature::from_base64url(req("sig")?)?;
@@ -260,8 +258,8 @@ mod tests {
         assert_eq!(parsed.direct_addr.as_deref(), Some("203.0.113.10:7421"));
 
         // Expired invite must fail
-        let err = InviteUri::parse_and_verify(&uri, invite.expires_at + 10)
-            .expect_err("must be expired");
+        let err =
+            InviteUri::parse_and_verify(&uri, invite.expires_at + 10).expect_err("must be expired");
         assert!(matches!(err, CryptoError::InviteExpired));
     }
 }

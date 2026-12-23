@@ -8,6 +8,8 @@ pub mod session;
 pub mod ticket_manager;
 pub mod ws_relay;
 
-pub use handshake::{HandshakeInitiator, HandshakeMessage1, HandshakeMessage2, HandshakeMessage3, HandshakeResponder};
+pub use handshake::{
+    HandshakeInitiator, HandshakeMessage1, HandshakeMessage2, HandshakeMessage3, HandshakeResponder,
+};
 pub use session::{HybridSession, REKEY_MSG_LIMIT, REKEY_SECS};
 pub use ticket_manager::{TicketManager, TicketStatus};

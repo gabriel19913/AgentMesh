@@ -3,7 +3,9 @@ use agentmesh_core::{CoreError, Result};
 use agentmesh_crypto::{HybridIdentity, HybridPublicBundle, HybridSignature};
 use hkdf::Hkdf;
 use ml_kem::kem::{Decapsulate, Encapsulate, Kem};
-use ml_kem::{Ciphertext, DecapsulationKey, EncapsulationKey, KeyExport as _, MlKem768, TryKeyInit as _};
+use ml_kem::{
+    Ciphertext, DecapsulationKey, EncapsulationKey, KeyExport as _, MlKem768, TryKeyInit as _,
+};
 use serde::{Deserialize, Serialize};
 use sha2::{Digest, Sha256};
 use zeroize::Zeroizing;
@@ -200,7 +202,10 @@ impl HandshakeResponder {
         ))
     }
 
-    pub fn finish(mut self, msg3: &HandshakeMessage3) -> Result<(HybridSession, HybridPublicBundle)> {
+    pub fn finish(
+        mut self,
+        msg3: &HandshakeMessage3,
+    ) -> Result<(HybridSession, HybridPublicBundle)> {
         let mut payload_buf = vec![0u8; 1024];
         let _ = self
             .noise

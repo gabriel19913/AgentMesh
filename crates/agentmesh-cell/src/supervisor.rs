@@ -112,7 +112,9 @@ impl CellSupervisor {
                         turns_used + 1,
                         &verdict,
                     ) else {
-                        return Err(CoreError::CellTerminated("failed to wrap approved message".into()));
+                        return Err(CoreError::CellTerminated(
+                            "failed to wrap approved message".into(),
+                        ));
                     };
 
                     self.transport.send_approved(spec.peer_id, approved).await?;
@@ -171,7 +173,11 @@ impl CellSupervisor {
                         .append_audit(AuditEvent {
                             event_type: "cell_blocked_terminated".into(),
                             actor_id: Some(spec.peer_id.to_string()),
-                            metadata_json: format!(r#"{{"cell_id":"{}","reason":"{}"}}"#, cell_id, reason.replace('"', "'")),
+                            metadata_json: format!(
+                                r#"{{"cell_id":"{}","reason":"{}"}}"#,
+                                cell_id,
+                                reason.replace('"', "'")
+                            ),
                             timestamp: Utc::now(),
                         })
                         .await?;
@@ -201,7 +207,9 @@ impl CellSupervisor {
             approval.proposed_text.clone(),
             decision,
         ) {
-            self.transport.send_approved(approval.peer_id, approved).await?;
+            self.transport
+                .send_approved(approval.peer_id, approved)
+                .await?;
             info!(approval_id = %approval.approval_id, "human-approved message transmitted");
         }
         Ok(())

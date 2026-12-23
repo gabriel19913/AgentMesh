@@ -48,7 +48,9 @@ impl RelayFrame {
 
     pub fn from_msgpack(bytes: &[u8]) -> Result<Self, String> {
         if bytes.len() > MAX_RELAY_FRAME_BYTES {
-            return Err(format!("frame exceeds max size ({MAX_RELAY_FRAME_BYTES} bytes)"));
+            return Err(format!(
+                "frame exceeds max size ({MAX_RELAY_FRAME_BYTES} bytes)"
+            ));
         }
         rmp_serde::from_slice(bytes).map_err(|e| format!("malformed relay frame: {e}"))
     }

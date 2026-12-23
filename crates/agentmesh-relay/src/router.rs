@@ -143,7 +143,8 @@ async fn handle_socket(socket: WebSocket, ip: IpAddr, server: RelayServer) {
                 }
                 if let Some(allowlist) = &server.config.private_allowlist {
                     if !allowlist.contains(&agent_id) {
-                        let _ = send_error(&tx, "UNAUTHORIZED", "peer not in relay allowlist").await;
+                        let _ =
+                            send_error(&tx, "UNAUTHORIZED", "peer not in relay allowlist").await;
                         break;
                     }
                 }
@@ -175,7 +176,8 @@ async fn handle_socket(socket: WebSocket, ip: IpAddr, server: RelayServer) {
                 }
                 let inner = server.inner.read().await;
                 if inner.revocations.contains(&(to, from)) {
-                    let _ = send_error(&tx, "PEER_REVOKED", "connection revoked by target peer").await;
+                    let _ =
+                        send_error(&tx, "PEER_REVOKED", "connection revoked by target peer").await;
                     continue;
                 }
                 let Some(target) = inner.peers.get(&to) else {
@@ -198,7 +200,12 @@ async fn handle_socket(socket: WebSocket, ip: IpAddr, server: RelayServer) {
                 };
 
                 if !admitted {
-                    let _ = send_error(&tx, "ADMISSION_DENIED", "invalid or expired admission proof").await;
+                    let _ = send_error(
+                        &tx,
+                        "ADMISSION_DENIED",
+                        "invalid or expired admission proof",
+                    )
+                    .await;
                     continue;
                 }
 
@@ -231,7 +238,8 @@ async fn handle_socket(socket: WebSocket, ip: IpAddr, server: RelayServer) {
                         "edge revocation recorded on blind relay"
                     );
                 } else {
-                    let _ = send_error(&tx, "INVALID_SIGNATURE", "revocation signature invalid").await;
+                    let _ =
+                        send_error(&tx, "INVALID_SIGNATURE", "revocation signature invalid").await;
                 }
             }
             _ => {

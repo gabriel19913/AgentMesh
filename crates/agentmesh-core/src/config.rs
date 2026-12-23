@@ -51,7 +51,11 @@ pub struct NotificationConfig {
 }
 
 impl AgentMeshConfig {
-    pub fn default_with_data_dir(display_name: String, data_dir: PathBuf, relay_url: String) -> Self {
+    pub fn default_with_data_dir(
+        display_name: String,
+        data_dir: PathBuf,
+        relay_url: String,
+    ) -> Self {
         let mut inbound_policies = HashMap::new();
         for tier in [
             TrustTier::TrustedPartner,

@@ -2,9 +2,7 @@ use agentmesh_core::{
     AgentId, AgentMeshConfig, ApprovalDecision, AuditEvent, PeerRecord, PeerStatus, StorePort,
     TrustTier,
 };
-use agentmesh_crypto::{
-    DEFAULT_INVITE_TTL_HOURS, HybridIdentity, InviteUri, KeyStore,
-};
+use agentmesh_crypto::{DEFAULT_INVITE_TTL_HOURS, HybridIdentity, InviteUri, KeyStore};
 use agentmesh_store::SqliteStore;
 use anyhow::{Context, bail};
 use axum::routing::get;
@@ -19,7 +17,11 @@ use tracing::info;
 use uuid::Uuid;
 
 #[derive(Parser, Debug)]
-#[command(name = "agentmesh", version, about = "AgentMesh — Post-Quantum E2EE Daemon & CLI for MCP AI Agents")]
+#[command(
+    name = "agentmesh",
+    version,
+    about = "AgentMesh — Post-Quantum E2EE Daemon & CLI for MCP AI Agents"
+)]
 struct Cli {
     #[arg(long, default_value = ".agentmesh", env = "AGENTMESH_DATA_DIR")]
     data_dir: PathBuf,
@@ -134,7 +136,8 @@ async fn main() -> anyhow::Result<()> {
             std::fs::write(cli.data_dir.join("config.toml"), cfg_toml)?;
 
             let store_key = ks.derive_store_key()?;
-            let store = SqliteStore::connect_file(&cli.data_dir.join("agentmesh.db"), *store_key).await?;
+            let store =
+                SqliteStore::connect_file(&cli.data_dir.join("agentmesh.db"), *store_key).await?;
             store
                 .append_audit(AuditEvent {
                     event_type: "node_initialized".into(),
@@ -151,7 +154,8 @@ async fn main() -> anyhow::Result<()> {
         Commands::Invite { action } => {
             let id = ks.load_identity()?;
             let store_key = ks.derive_store_key()?;
-            let store = SqliteStore::connect_file(&cli.data_dir.join("agentmesh.db"), *store_key).await?;
+            let store =
+                SqliteStore::connect_file(&cli.data_dir.join("agentmesh.db"), *store_key).await?;
             match action {
                 InviteCmd::Create {
                     tier,
@@ -162,7 +166,8 @@ async fn main() -> anyhow::Result<()> {
                     let cfg_text = std::fs::read_to_string(cli.data_dir.join("config.toml"))
                         .context("read config.toml")?;
                     let cfg: AgentMeshConfig = toml::from_str(&cfg_text)?;
-                    let invite = InviteUri::create(&id, trust_tier, cfg.relay.url, direct, ttl_hours);
+                    let invite =
+                        InviteUri::create(&id, trust_tier, cfg.relay.url, direct, ttl_hours);
                     store
                         .record_invite_created(&invite.nonce_hex, trust_tier, invite.expires_at)
                         .await?;
@@ -195,14 +200,18 @@ async fn main() -> anyhow::Result<()> {
                             timestamp: Utc::now(),
                         })
                         .await?;
-                    println!("Paired with peer {} (tier: {})", parsed.peer_id, parsed.trust_tier);
+                    println!(
+                        "Paired with peer {} (tier: {})",
+                        parsed.peer_id, parsed.trust_tier
+                    );
                     Ok(())
                 }
             }
         }
         Commands::Peer { action } => {
             let store_key = ks.derive_store_key()?;
-            let store = SqliteStore::connect_file(&cli.data_dir.join("agentmesh.db"), *store_key).await?;
+            let store =
+                SqliteStore::connect_file(&cli.data_dir.join("agentmesh.db"), *store_key).await?;
             match action {
                 PeerCmd::List => {
                     let peers = store.list_peers().await?;
@@ -227,7 +236,8 @@ async fn main() -> anyhow::Result<()> {
         }
         Commands::Approvals { action } => {
             let store_key = ks.derive_store_key()?;
-            let store = SqliteStore::connect_file(&cli.data_dir.join("agentmesh.db"), *store_key).await?;
+            let store =
+                SqliteStore::connect_file(&cli.data_dir.join("agentmesh.db"), *store_key).await?;
             match action {
                 ApprovalCmd::List => {
                     let pending = store.list_pending_approvals().await?;
@@ -246,14 +256,18 @@ async fn main() -> anyhow::Result<()> {
                         other => bail!("invalid decision '{other}'; use approve or reject"),
                     };
                     let resolved = store.resolve_approval(uuid, dec).await?;
-                    println!("Resolved approval {} -> {:?}", resolved.approval_id, resolved.status);
+                    println!(
+                        "Resolved approval {} -> {:?}",
+                        resolved.approval_id, resolved.status
+                    );
                     Ok(())
                 }
             }
         }
         Commands::Audit { action } => {
             let store_key = ks.derive_store_key()?;
-            let store = SqliteStore::connect_file(&cli.data_dir.join("agentmesh.db"), *store_key).await?;
+            let store =
+                SqliteStore::connect_file(&cli.data_dir.join("agentmesh.db"), *store_key).await?;
             match action {
                 AuditCmd::Verify => {
                     let count = store.verify_audit_chain().await?;

@@ -119,7 +119,9 @@ impl FromStr for TrustTier {
             "friend" => Ok(Self::Friend),
             "colleague" => Ok(Self::Colleague),
             "external" => Ok(Self::External),
-            other => Err(CoreError::ConfigError(format!("unknown trust tier: {other}"))),
+            other => Err(CoreError::ConfigError(format!(
+                "unknown trust tier: {other}"
+            ))),
         }
     }
 }
@@ -193,10 +195,20 @@ pub enum RiskLevel {
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(tag = "verdict", rename_all = "snake_case")]
 pub enum SentinelVerdict {
-    Allow { sanitized_text: String },
-    Revise { reason: String, guidance: String },
-    EscalateToHuman { risk_level: RiskLevel, reason: String },
-    BlockAndTerminate { reason: String },
+    Allow {
+        sanitized_text: String,
+    },
+    Revise {
+        reason: String,
+        guidance: String,
+    },
+    EscalateToHuman {
+        risk_level: RiskLevel,
+        reason: String,
+    },
+    BlockAndTerminate {
+        reason: String,
+    },
 }
 
 /// Compile-time capability token guaranteeing a message passed Sentinel Allow or human approval.

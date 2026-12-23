@@ -148,7 +148,9 @@ impl McpServer {
                 jsonrpc: "2.0".into(),
                 id,
                 result: None,
-                error: Some(json!({ "code": -32601, "message": format!("method not found: {other}") })),
+                error: Some(
+                    json!({ "code": -32601, "message": format!("method not found: {other}") }),
+                ),
             },
         }
     }
@@ -157,7 +159,10 @@ impl McpServer {
         let Some(name) = params.get("name").and_then(Value::as_str) else {
             return Self::err_resp(id, -32602, "missing tool name");
         };
-        let args = params.get("arguments").cloned().unwrap_or_else(|| json!({}));
+        let args = params
+            .get("arguments")
+            .cloned()
+            .unwrap_or_else(|| json!({}));
 
         let outcome: std::result::Result<Value, String> = match name {
             "mesh_list_peers" => self
@@ -171,10 +176,7 @@ impl McpServer {
                     .get("trust_tier")
                     .and_then(Value::as_str)
                     .unwrap_or("external");
-                let ttl = args
-                    .get("ttl_hours")
-                    .and_then(Value::as_u64)
-                    .unwrap_or(168);
+                let ttl = args.get("ttl_hours").and_then(Value::as_u64).unwrap_or(168);
                 match TrustTier::from_str(tier_str) {
                     Ok(tier) => self
                         .backend
@@ -230,7 +232,10 @@ impl McpServer {
                 .map(|list| json!({ "approvals": list }))
                 .map_err(|e| e.to_string()),
             "mesh_resolve_approval" => {
-                let id_s = args.get("approval_id").and_then(Value::as_str).unwrap_or("");
+                let id_s = args
+                    .get("approval_id")
+                    .and_then(Value::as_str)
+                    .unwrap_or("");
                 let dec_s = args.get("decision").and_then(Value::as_str).unwrap_or("");
                 let reason = args.get("reason").and_then(Value::as_str).map(String::from);
                 let decision = match dec_s {

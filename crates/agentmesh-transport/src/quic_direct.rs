@@ -19,11 +19,11 @@ pub fn bind_quic_direct_server(bind_addr: SocketAddr) -> Result<Endpoint> {
     #[allow(deprecated)]
     let provider = Arc::new(rustls::crypto::ring::default_provider());
     let server_crypto = rustls::ServerConfig::builder_with_provider(provider)
-    .with_safe_default_protocol_versions()
-    .map_err(|e| CoreError::TransportError(format!("rustls versions: {e}")))?
-    .with_no_client_auth()
-    .with_single_cert(vec![cert_der], key_der)
-    .map_err(|e| CoreError::TransportError(format!("rustls server config: {e}")))?;
+        .with_safe_default_protocol_versions()
+        .map_err(|e| CoreError::TransportError(format!("rustls versions: {e}")))?
+        .with_no_client_auth()
+        .with_single_cert(vec![cert_der], key_der)
+        .map_err(|e| CoreError::TransportError(format!("rustls server config: {e}")))?;
 
     let quic_crypto = quinn::crypto::rustls::QuicServerConfig::try_from(server_crypto)
         .map_err(|e| CoreError::TransportError(format!("quinn server config: {e}")))?;

@@ -128,7 +128,11 @@ mod tests {
         let subject = HybridIdentity::generate();
         let ticket = AdmissionTicket::issue(&issuer, subject.agent_id(), DEFAULT_TICKET_TTL_SECS);
 
-        assert!(ticket.verify(issuer.public_bundle(), ticket.issued_at).is_ok());
+        assert!(
+            ticket
+                .verify(issuer.public_bundle(), ticket.issued_at)
+                .is_ok()
+        );
         assert!(!ticket.needs_renewal(ticket.issued_at + 100));
         assert!(ticket.needs_renewal(ticket.issued_at + 240));
 

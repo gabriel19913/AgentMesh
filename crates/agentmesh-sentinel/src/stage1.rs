@@ -6,11 +6,11 @@ use std::sync::LazyLock;
 static SECRET_PATTERNS: LazyLock<RegexSet> = LazyLock::new(|| {
     #[allow(clippy::expect_used)]
     RegexSet::new([
-        r"sk-[A-Za-z0-9]{20,}",                         // OpenAI / Anthropic-style API keys
-        r"ghp_[A-Za-z0-9]{30,}",                        // GitHub PAT
-        r"github_pat_[A-Za-z0-9_]{30,}",                // GitHub fine-grained PAT
-        r"AKIA[0-9A-Z]{16}",                            // AWS Access Key ID
-        r"-----BEGIN [A-Z ]+ PRIVATE KEY-----",         // PEM private keys
+        r"sk-[A-Za-z0-9]{20,}",                 // OpenAI / Anthropic-style API keys
+        r"ghp_[A-Za-z0-9]{30,}",                // GitHub PAT
+        r"github_pat_[A-Za-z0-9_]{30,}",        // GitHub fine-grained PAT
+        r"AKIA[0-9A-Z]{16}",                    // AWS Access Key ID
+        r"-----BEGIN [A-Z ]+ PRIVATE KEY-----", // PEM private keys
         r"eyJ[A-Za-z0-9_-]{10,}\.eyJ[A-Za-z0-9_-]{10,}\.[A-Za-z0-9_-]{10,}", // JWT
         r"(?i)(postgres|mongodb\+srv|mysql|redis)://[^\s]+", // DB connection strings
     ])
@@ -174,8 +174,15 @@ mod tests {
         let verdict = Stage1DeterministicFilter::inspect(&cell, &msg);
         let elapsed = start.elapsed();
 
-        assert!(matches!(verdict, Some(SentinelVerdict::BlockAndTerminate { .. })));
-        assert!(elapsed.as_millis() < 5, "Stage 1 took {:?} (> 5ms)", elapsed);
+        assert!(matches!(
+            verdict,
+            Some(SentinelVerdict::BlockAndTerminate { .. })
+        ));
+        assert!(
+            elapsed.as_millis() < 5,
+            "Stage 1 took {:?} (> 5ms)",
+            elapsed
+        );
     }
 
     #[test]

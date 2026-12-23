@@ -92,7 +92,9 @@ impl LlmClient for OpenAiCompatLlmClient {
             messages,
             max_tokens: request.max_tokens,
             response_format: if request.json_mode {
-                Some(ResponseFormat { kind: "json_object" })
+                Some(ResponseFormat {
+                    kind: "json_object",
+                })
             } else {
                 None
             },

@@ -45,7 +45,8 @@ pub trait SentinelPort: Send + Sync {
 /// Port for encrypted peer-to-peer / blind-relay transport (FR-04, FR-05, FR-06).
 #[async_trait]
 pub trait TransportPort: Send + Sync {
-    async fn send_approved(&self, peer_id: AgentId, message: ApprovedOutboundMessage) -> Result<()>;
+    async fn send_approved(&self, peer_id: AgentId, message: ApprovedOutboundMessage)
+    -> Result<()>;
     async fn disconnect_peer(&self, peer_id: AgentId) -> Result<()>;
 }
 

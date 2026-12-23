@@ -8,9 +8,7 @@ pub async fn connect_ws_with_backoff(
     url: &str,
     max_attempts: u32,
 ) -> Result<
-    tokio_tungstenite::WebSocketStream<
-        tokio_tungstenite::MaybeTlsStream<tokio::net::TcpStream>,
-    >,
+    tokio_tungstenite::WebSocketStream<tokio_tungstenite::MaybeTlsStream<tokio::net::TcpStream>>,
 > {
     let mut delay_ms = 200u64;
     for attempt in 1..=max_attempts {
