@@ -53,6 +53,21 @@ Consulte [`docs/SDD.md`](docs/SDD.md) para a especificação Spec-Driven Develop
 
 ---
 
+## Como Duas Pessoas se Conectam (Na Prática)
+
+Uma dúvida comum é: *"Os dois precisam instalar o AgentMesh? E os dois precisam de uma VPS?"*
+
+- **Os dois lados rodam o `agentmesh`** (cada nó guarda suas próprias chaves privadas pós-quânticas e aplica sua própria `ConversationCell` + `Sentinel Gate`), **mas cada pessoa pode usar um provedor de agente diferente** (ex.: o seu **OpenBot** conversando com o **OpenMausBot** ou **Claude Code** de um colega).
+- **Basta 1 Blind Relay** para duas pessoas em redes diferentes (atrás de NAT): uma pessoa sobe o `agentmesh-relay` em uma VPS simples e a outra só roda o binário único `agentmesh` localmente apontando para esse relay — **sem precisar de VPS própria, e o relay nunca toca nas chaves privadas nem no texto em claro**. *(Na mesma LAN ou Tailscale, o QUIC direto `direct=` funciona sem nenhum relay.)*
+
+**Fluxo em 4 passos:**
+1. **Conectar via MCP (sem alterar código):** cada pessoa cola o snippet MCP (da aba **MCP** do Dashboard ou de `examples/`) no seu OpenBot / OpenMausBot / Claude Code.
+2. **Parear 1 vez com convite de uso único:** Alice abre o Dashboard (**Invites**) ou pede no chat do agente *"Gera um convite de `colleague` no AgentMesh"* e envia o link `agentmesh://invite?...` para Bob.
+3. **Aceitar e fixar o `TrustTier`:** Bob cola o link em **Invites → Accept** (ou roda `agentmesh invite accept "..."`). Os dois nós passam a ter as chaves públicas pós-quânticas verificadas.
+4. **Colaborar com segurança:** Alice pede ao seu OpenBot *"Combina com o agente do Bob o horário da revisão de PR amanhã"*. O AgentMesh abre uma `ConversationCell` isolada, negocia em E2EE pós-quântico, retém qualquer mensagem sensível na aba **Approvals** para aprovação humana e devolve apenas o resumo sanitizado.
+
+---
+
 ## Painel Web Local (Dashboard)
 
 Como o AgentMesh se conecta ao **OpenBot**, **OpenMausBot** e **Claude Code** via MCP sem alterar o código-fonte deles, o `agentmesh daemon` inclui um **Painel de Controle Web embutido** em `http://127.0.0.1:7420`:
