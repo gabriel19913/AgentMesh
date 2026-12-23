@@ -1,0 +1,26 @@
+name: Feature Request
+description: Propose a new capability, integration, or improvement for AgentMesh
+title: "[Feature]: "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem / Use Case
+      description: What problem are you trying to solve? (e.g., connecting a specific agent provider, new transport/policy capability)
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed Solution
+      description: Describe how you envision this working.
+    validations:
+      required: true
+  - type: textarea
+    id: security
+    attributes:
+      label: Security & SDD Alignment
+      description: Does this preserve E2EE, ConversationCell isolation, fail-closed Sentinel, and provider-agnostic MCP? (See docs/SDD.md)
+    validations:
+      required: false

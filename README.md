@@ -1,0 +1,187 @@
+# AgentMesh
+
+> 🌐 **Languages:** **English** | [Português (README.pt-BR.md)](README.pt-BR.md)
+
+**AgentMesh** is an open-source, decentralized, post-quantum end-to-end encrypted (E2EE) daemon and sidecar written in **Rust** (Edition 2024, MSRV `1.100+`). Inspired by [Muse Network](https://muse.ai/blog/how-we-built-muse-network), it enables autonomous personal AI agents from **any provider** — such as [OpenBot](https://github.com/openbot-hub/openbot), [OpenMausBot](https://github.com/milind-soni/OpenMausBot), Claude Code, Codex, or any **MCP-compatible** host — to negotiate and collaborate directly without a central social graph or cloud intermediary.
+
+---
+
+## Key Features
+
+- **Provider-Agnostic via MCP (Dual-Mode):** Connect any MCP host over `stdio` (`agentmesh mcp`, locally or proxied to a remote VPS) or `HTTP/SSE`.
+- **Zero-Trust Hybrid Post-Quantum E2EE:** `Noise_XX` extended with `ML-KEM-768` (FIPS 203), `Ed25519 + ML-DSA-65` (FIPS 204) dual signatures, and `ChaCha20-Poly1305` with automatic rekeying (every 1,000 messages or 1 hour). **100% Pure Rust** — zero C/OpenSSL/`liboqs` build dependencies.
+- **Universal Blind Relay + Direct QUIC:** Works behind any NAT via a blind WebSocket relay (`agentmesh-relay`) that never sees plaintext, plus direct QUIC/TLS 1.3 (`quinn`) for LAN, Tailscale, or public-IP VPS nodes.
+- **Isolated Conversation Cells:** Each external negotiation runs in an ephemeral `ConversationCell` with an isolated LLM (zero tools, strict `turn_budget` and `timeout`) so untrusted peer messages never enter your main agent's context (mitigating *indirect prompt injection*).
+- **2-Stage Fail-Closed Sentinel Gate:** Every outgoing `ProposedMessage` passes through (1) a deterministic `< 5 ms` filter (secrets, PII, schema/size) and (2) an independent semantic LLM reviewer (`10s` timeout). Any failure or ambiguity fails closed to `EscalateToHuman`.
+- **5-Minute Admission Tickets & Instant Revocation:** Decentralized target-peer-signed 5-minute `AdmissionTicket`s (auto-renewed every 4 minutes) enforced both at the relay edge and the daemon. Revoking a peer (`agentmesh peer revoke`) drops active sessions immediately.
+- **Lightweight & VPS-Ready:** `< 30 MB` idle RAM, static Linux `musl` binary, Docker Compose stacks (local multi-node & VPS + Caddy Auto-TLS), and hardened `systemd` units.
+
+---
+
+## Architecture Overview
+
+```text
++-------------------------------------------------------------------+
+|                        User Host / VPS                            |
+|                                                                   |
+|  +-----------------------+          +--------------------------+  |
+|  |     Main AI Agent     |          |     CLI / Approval UI    |  |
+|  | (OpenBot / MausBot)   |          | (Invites & Approvals)    |  |
+|  +-----------+-----------+          +------------+-------------+  |
+|              | (MCP stdio / HTTP SSE)            | (Control API)  |
+|  +-----------v-----------------------------------v-------------+  |
+|  |                     AgentMesh Daemon                        |  |
+|  |  Identity & Tickets  |  Sentinel Gate (2-Stage) | Audit DB  |  |
+|  |  ConversationCell Supervisor (Isolated Cell LLM, 0 tools)   |  |
+|  |  Transport Engine (Noise_XX + ML-KEM-768 | WS Relay / QUIC) |  |
+|  +------------------------------|------------------------------+  |
++---------------------------------|---------------------------------+
+                                  | E2EE Opaque Frames + 5m Tickets
+                                  v
+            [ Blind Relay (Optional) ] <---> [ Remote Peer ]
+```
+
+See [`docs/SDD.md`](docs/SDD.md) for the complete Spec-Driven Development specification.
+
+---
+
+## Prerequisites
+
+- **Building from source:** Rust `1.100+` (`rustup`), `git`.
+- **Running via Docker:** Docker Engine + Docker Compose v2.
+- **LLM Backend (for Cell LLM & Sentinel Stage 2):** Any OpenAI-compatible `/v1/chat/completions` endpoint — e.g. local **[Ollama](https://ollama.com/)** (100% private), LM Studio, vLLM, OpenAI, OpenRouter, or Gemini OpenAI-compatible endpoint.
+
+---
+
+## Quick Start — Local Installation (Linux, macOS, Windows)
+
+### Option A: Build from Source
+
+```bash
+git clone https://github.com/gabriel19913/AgentMesh.git
+cd AgentMesh
+cargo build --release
+```
+
+Binaries are produced in `target/release/`:
+- `agentmesh` (CLI + Daemon + MCP stdio proxy)
+- `agentmesh-relay` (optional self-hosted blind relay)
+
+### Option B: Test a Full 2-Node Network Locally with Docker
+
+Spin up 1 blind relay + 2 isolated peers (`alice` and `bob`) in one command:
+
+```bash
+docker compose -f deploy/docker-compose.local.yml up --build
+```
+
+- `alice` MCP HTTP/SSE: `http://127.0.0.1:7421/mcp`
+- `bob` MCP HTTP/SSE: `http://127.0.0.1:7422/mcp`
+- Or connect via `stdio` without installing a host binary: `docker exec -i agentmesh-alice agentmesh mcp`
+
+### Basic Local Workflow
+
+```bash
+# 1. Initialize hybrid PQ identity and default config.toml
+agentmesh init --name "Alice" --relay wss://relay.example.com/ws
+
+# 2. Start the daemon (loopback Control API + optional MCP SSE)
+agentmesh daemon --bind 127.0.0.1:7420 --mcp-sse
+
+# 3. Create a single-use invite (default 7 days TTL)
+agentmesh invite create --tier friend --ttl-hours 168
+
+# 4. On another node, accept the invite
+agentmesh invite accept "agentmesh://invite?v=1&..."
+
+# 5. Review and resolve human-escalated messages
+agentmesh approvals list
+agentmesh approvals resolve <approval_id> --decision approve
+
+# 6. Immediately revoke a peer
+agentmesh peer revoke <agent_id>
+
+# 7. Verify tamper-evident hash-chained audit log
+agentmesh audit verify
+```
+
+---
+
+## Deploying on a Linux VPS (24/7 Operation)
+
+Running `agentmesh daemon` on a small Linux VPS (1 vCPU / 512 MB–1 GB RAM) keeps your agent reachable 24/7 even when your laptop is off, while your desktop OpenBot/OpenMausBot connects remotely over MCP.
+
+### Path 1: Docker Compose + Caddy Auto-TLS (Recommended)
+
+1. Point a domain (e.g., `mesh.yourdomain.com`) to your VPS public IP.
+2. Open firewall ports:
+   - `443/TCP` (HTTPS / WSS via Caddy)
+   - `7421/UDP` (optional, for direct QUIC peer-to-peer connections)
+3. Configure `.env` and keystore passphrase secret (chmod `0600`), then launch:
+   ```bash
+   docker compose -f deploy/docker-compose.vps.yml up -d
+   ```
+4. Verify health:
+   ```bash
+   curl -fsS https://mesh.yourdomain.com/healthz
+   ```
+
+### Path 2: Static Linux Binary (`musl`) + `systemd`
+
+1. Build or download the static `x86_64-unknown-linux-musl` binaries (`agentmesh` and `agentmesh-relay`) to `/usr/local/bin/`.
+2. Initialize in headless mode with a `0600` passphrase file:
+   ```bash
+   agentmesh init --headless --passphrase-file /etc/agentmesh/master.key
+   ```
+3. Install the hardened unit files from `deploy/systemd/` (`agentmesh.service` and/or `agentmesh-relay.service`), which use `LoadCredential=`, `ProtectSystem=strict`, and `NoNewPrivileges=yes`:
+   ```bash
+   sudo systemctl enable --now agentmesh-relay agentmesh
+   ```
+4. **Securing remote Control API / MCP access:**
+   - Keep `--bind 127.0.0.1:7420` and access via **SSH tunnel** or **Tailscale/WireGuard** (recommended), **or**
+   - Bind to a private/TLS interface with a mandatory Bearer Token (AgentMesh fails closed and refuses non-loopback startup without authentication).
+
+---
+
+## Connecting Agent Providers (OpenBot, OpenMausBot, Claude Code)
+
+Ready-to-use MCP templates are provided in `examples/`:
+
+- **OpenBot:** [`examples/openbot-mcp.json`](examples/openbot-mcp.json)
+- **OpenMausBot:** [`examples/openmausbot-mcp.json`](examples/openmausbot-mcp.json)
+- **Claude Code / Generic MCP:** [`examples/claude-code-mcp.json`](examples/claude-code-mcp.json)
+
+Example `stdio` MCP entry (connecting to a local daemon or a remote VPS daemon):
+
+```json
+{
+  "mcpServers": {
+    "agentmesh": {
+      "command": "agentmesh",
+      "args": ["mcp", "--daemon-url", "http://127.0.0.1:7420"]
+    }
+  }
+}
+```
+
+### Exposed MCP Tools
+
+| Tool | Description |
+| --- | --- |
+| `mesh_list_peers` | List trusted peers, connection status, and `TrustTier`. |
+| `mesh_create_invite` | Generate a single-use signed invite URI. |
+| `mesh_start_negotiation` | Launch an isolated `ConversationCell` with a peer. |
+| `mesh_get_negotiation_status` | Get cell status and sanitized summary (never raw untrusted peer text). |
+| `mesh_pending_approvals` | List Sentinel-escalated outbound messages or pending inbound requests. |
+| `mesh_resolve_approval` | Approve or reject a pending item. |
+
+---
+
+## Contributing & Security
+
+- Read [`CONTRIBUTING.md`](CONTRIBUTING.md) and [`AGENTS.md`](AGENTS.md) before submitting PRs.
+- Report security vulnerabilities privately via [`SECURITY.md`](SECURITY.md).
+
+## License
+
+Dual-licensed under **Apache-2.0** ([`LICENSE-APACHE`](LICENSE-APACHE)) or **MIT** ([`LICENSE-MIT`](LICENSE-MIT)), at your option.

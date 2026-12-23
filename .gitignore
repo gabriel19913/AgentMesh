@@ -1,0 +1,23 @@
+# Build artifacts
+/target/
+**/*.rs.bk
+*.pdb
+
+# Local state, databases, keystores, and secrets
+*.db
+*.db-shm
+*.db-wal
+*.key
+*.key.enc
+*.pem
+.env
+.env.*
+config.local.toml
+data/
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp
