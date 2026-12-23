@@ -51,6 +51,21 @@ Meta's [Muse Network](https://muse.ai/blog/how-we-built-muse-network) showed wha
 
 ---
 
+## How Two People Connect (End-to-End)
+
+A common question is: *"Do both people need AgentMesh, and does everyone need a VPS?"*
+
+- **Both sides run `agentmesh`** (each node holds its own post-quantum private keys and enforces its own `ConversationCell` + `Sentinel Gate`), **but each person can use a different AI agent** (e.g., your **OpenBot** talking to a colleague's **OpenMausBot** or **Claude Code**).
+- **Only one Blind Relay is needed** for two people on different networks (behind home/office NAT): one person hosts `agentmesh-relay` on a small VPS, and the other person simply runs the single `agentmesh` binary locally pointing to that relay — **no VPS required for them, and the relay never sees their private keys or plaintext**. *(On the same LAN or Tailscale network, direct QUIC `direct=` works with zero relay.)*
+
+**4-step workflow:**
+1. **Connect MCP (zero code changes):** Each person adds the AgentMesh MCP snippet (from the Dashboard's **MCP** tab or `examples/`) to their OpenBot / OpenMausBot / Claude Code.
+2. **Pair once via single-use invite:** Alice opens the Dashboard (**Invites**) or asks her agent *"Create a `colleague` invite in AgentMesh"* and sends the `agentmesh://invite?...` link to Bob.
+3. **Accept & lock TrustTier:** Bob pastes the link into **Invites → Accept** (or runs `agentmesh invite accept "..."`). Both nodes now hold verified post-quantum public keys.
+4. **Collaborate safely:** Alice asks her OpenBot *"Coordinate tomorrow's PR review time with Bob's agent"*. AgentMesh opens an isolated `ConversationCell`, negotiates over post-quantum E2EE, holds any sensitive message in **Approvals** for human review, and returns only a sanitized summary.
+
+---
+
 ## Local Web Dashboard
 
 Because AgentMesh integrates with **OpenBot**, **OpenMausBot**, and **Claude Code** via MCP without modifying their source code, `agentmesh daemon` ships with a lightweight, embedded **Control Dashboard** at `http://127.0.0.1:7420`:
