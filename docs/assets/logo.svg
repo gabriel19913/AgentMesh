@@ -1,46 +1,50 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" fill="none">
   <defs>
-    <linearGradient id="bg" x1="12" y1="8" x2="116" y2="120" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#6366F1"/>
-      <stop offset="55%" stop-color="#3B82F6"/>
-      <stop offset="100%" stop-color="#06B6D4"/>
+    <linearGradient id="surface" x1="16" y1="8" x2="112" y2="120" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#1C1C21"/>
+      <stop offset="55%" stop-color="#111114"/>
+      <stop offset="100%" stop-color="#09090B"/>
     </linearGradient>
-    <linearGradient id="shine" x1="0" y1="0" x2="0" y2="128" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.28"/>
-      <stop offset="45%" stop-color="#FFFFFF" stop-opacity="0.04"/>
-      <stop offset="100%" stop-color="#000000" stop-opacity="0.18"/>
+    <linearGradient id="rim" x1="16" y1="8" x2="112" y2="120" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#52525B"/>
+      <stop offset="50%" stop-color="#27272A"/>
+      <stop offset="100%" stop-color="#18181B"/>
     </linearGradient>
-    <filter id="glow" x="-20%" y="-20%" width="140%" height="140%">
-      <feGaussianBlur stdDeviation="2.5" result="blur"/>
-      <feMerge>
-        <feMergeNode in="blur"/>
-        <feMergeNode in="SourceGraphic"/>
-      </feMerge>
-    </filter>
+    <radialGradient id="coreGlow" cx="64" cy="68" r="26" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#10B981" stop-opacity="0.32"/>
+      <stop offset="100%" stop-color="#10B981" stop-opacity="0"/>
+    </radialGradient>
   </defs>
 
-  <!-- Rounded squircle app icon -->
-  <rect x="6" y="6" width="116" height="116" rx="28" fill="url(#bg)"/>
-  <rect x="6" y="6" width="116" height="116" rx="28" fill="url(#shine)"/>
-  <rect x="7" y="7" width="114" height="114" rx="27" stroke="#FFFFFF" stroke-opacity="0.22" stroke-width="2"/>
+  <!-- Obsidian Squircle Base -->
+  <rect x="6" y="6" width="116" height="116" rx="28" fill="url(#surface)"/>
+  <rect x="7" y="7" width="114" height="114" rx="27" stroke="url(#rim)" stroke-width="2"/>
 
-  <!-- Encrypted P2P Mesh Connections -->
-  <g stroke="#FFFFFF" stroke-width="5.5" stroke-linecap="round" stroke-opacity="0.92" filter="url(#glow)">
-    <line x1="64" y1="34" x2="36" y2="88"/>
-    <line x1="64" y1="34" x2="92" y2="88"/>
-    <line x1="36" y1="88" x2="92" y2="88"/>
+  <!-- Subtle Emerald Ambient Core -->
+  <circle cx="64" cy="68" r="28" fill="url(#coreGlow)"/>
+
+  <!-- Outer Precision Hexagonal Mesh Frame -->
+  <polygon
+    points="64,22 100,43 100,85 64,106 28,85 28,43"
+    stroke="#3F3F46"
+    stroke-width="2.5"
+    stroke-linejoin="round"
+  />
+
+  <!-- Inner Interlocking "A" + P2P Mesh Struts -->
+  <g stroke="#FAFAFA" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M64 26 L34 86"/>
+    <path d="M64 26 L94 86"/>
+    <path d="M34 86 L94 86"/>
+    <path d="M46 66 L64 68 L82 66" stroke-opacity="0.72" stroke-width="3"/>
   </g>
 
-  <!-- Agent Nodes -->
-  <circle cx="64" cy="34" r="11" fill="#FFFFFF"/>
-  <circle cx="36" cy="88" r="11" fill="#FFFFFF"/>
-  <circle cx="92" cy="88" r="11" fill="#FFFFFF"/>
-
-  <!-- Inner Core Dots -->
-  <circle cx="64" cy="34" r="4.5" fill="#4F46E5"/>
-  <circle cx="36" cy="88" r="4.5" fill="#2563EB"/>
-  <circle cx="92" cy="88" r="4.5" fill="#0891B2"/>
+  <!-- 3 Corner Peer Nodes -->
+  <circle cx="64" cy="26" r="7.5" fill="#FAFAFA"/>
+  <circle cx="34" cy="86" r="7.5" fill="#FAFAFA"/>
+  <circle cx="94" cy="86" r="7.5" fill="#FAFAFA"/>
 
   <!-- Center Post-Quantum Sentinel Core -->
-  <circle cx="64" cy="69" r="6" fill="#FFFFFF" fill-opacity="0.95"/>
+  <circle cx="64" cy="68" r="9" fill="#09090B" stroke="#10B981" stroke-width="3.5"/>
+  <circle cx="64" cy="68" r="3.2" fill="#10B981"/>
 </svg>

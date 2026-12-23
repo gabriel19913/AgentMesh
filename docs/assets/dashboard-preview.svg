@@ -1,171 +1,127 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 680" width="1120" height="680" fill="none">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 660" width="1120" height="660" fill="none">
   <defs>
-    <linearGradient id="logoGrad" x1="0" y1="0" x2="36" y2="36" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#6366F1"/>
-      <stop offset="100%" stop-color="#06B6D4"/>
-    </linearGradient>
-    <filter id="winShadow" x="-4%" y="-4%" width="108%" height="110%">
-      <feDropShadow dx="0" dy="14" stdDeviation="18" flood-color="#000000" flood-opacity="0.55"/>
+    <filter id="shadow" x="-3%" y="-3%" width="106%" height="108%">
+      <feDropShadow dx="0" dy="14" stdDeviation="16" flood-color="#000000" flood-opacity="0.5"/>
     </filter>
   </defs>
 
-  <!-- Outer Window Frame -->
-  <rect x="20" y="16" width="1080" height="644" rx="16" fill="#0B0F17" stroke="#243047" stroke-width="1.5" filter="url(#winShadow)"/>
+  <!-- Window Shell -->
+  <rect x="20" y="14" width="1080" height="630" rx="12" fill="#09090B" stroke="#27272A" stroke-width="1.5" filter="url(#shadow)"/>
 
-  <!-- macOS Titlebar -->
-  <path d="M20 32 C20 23.16 27.16 16 36 16 H1084 C1092.84 16 1100 23.16 1100 32 V52 H20 Z" fill="#101624"/>
-  <line x1="20" y1="52" x2="1100" y2="52" stroke="#243047" stroke-width="1"/>
-  <circle cx="44" cy="34" r="6" fill="#EF4444"/>
-  <circle cx="64" cy="34" r="6" fill="#F59E0B"/>
-  <circle cx="84" cy="34" r="6" fill="#22C55E"/>
-  <rect x="400" y="23" width="320" height="22" rx="6" fill="#192234" stroke="#243047"/>
-  <text x="560" y="38" text-anchor="middle" fill="#8EA0BC" font-family="ui-monospace, SFMono-Regular, monospace" font-size="11.5">http://127.0.0.1:7420 — AgentMesh Dashboard</text>
+  <!-- Window Titlebar -->
+  <path d="M20 26 C20 19.37 25.37 14 32 14 H1088 C1094.63 14 1100 19.37 1100 26 V48 H20 Z" fill="#111113"/>
+  <line x1="20" y1="48" x2="1100" y2="48" stroke="#27272A"/>
+  <circle cx="42" cy="31" r="5" fill="#3F3F46"/>
+  <circle cx="58" cy="31" r="5" fill="#3F3F46"/>
+  <circle cx="74" cy="31" r="5" fill="#3F3F46"/>
+  <text x="560" y="35" text-anchor="middle" fill="#71717A" font-family="ui-monospace, SFMono-Regular, monospace" font-size="11.5">http://127.0.0.1:7420</text>
 
   <!-- Sidebar -->
-  <rect x="20" y="52" width="232" height="608" fill="#121826"/>
-  <line x1="252" y1="52" x2="252" y2="660" stroke="#243047" stroke-width="1"/>
+  <rect x="20" y="48" width="220" height="596" fill="#111113"/>
+  <line x1="240" y1="48" x2="240" y2="644" stroke="#27272A"/>
 
-  <!-- Sidebar Brand -->
-  <g transform="translate(38, 74)">
-    <rect width="36" height="36" rx="10" fill="url(#logoGrad)"/>
-    <line x1="18" y1="10" x2="10" y2="26" stroke="#fff" stroke-width="2"/>
-    <line x1="18" y1="10" x2="26" y2="26" stroke="#fff" stroke-width="2"/>
-    <line x1="10" y1="26" x2="26" y2="26" stroke="#fff" stroke-width="2"/>
-    <circle cx="18" cy="10" r="3" fill="#fff"/>
-    <circle cx="10" cy="26" r="3" fill="#fff"/>
-    <circle cx="26" cy="26" r="3" fill="#fff"/>
-    <text x="46" y="16" fill="#E6EDF7" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Inter, sans-serif" font-size="15" font-weight="700">AgentMesh</text>
-    <text x="46" y="32" fill="#8EA0BC" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Inter, sans-serif" font-size="11.5">Post-Quantum E2EE</text>
+  <!-- Sidebar Brand with New Hexagonal Mesh Logo -->
+  <g transform="translate(36, 68)">
+    <rect width="28" height="28" rx="7" fill="#09090B" stroke="#3F3F46"/>
+    <path d="M14 6 L7 20 L21 20 Z" stroke="#FAFAFA" stroke-width="1.6" stroke-linejoin="round"/>
+    <circle cx="14" cy="15.5" r="2.2" fill="#10B981"/>
+    <text x="38" y="19" fill="#FAFAFA" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Inter, sans-serif" font-size="14.5" font-weight="600">AgentMesh</text>
+    <text x="166" y="19" fill="#71717A" font-family="ui-monospace, monospace" font-size="11">v0.1</text>
   </g>
 
-  <!-- Sidebar Nav Items -->
+  <!-- Nav -->
   <g font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Inter, sans-serif" font-size="13.5" font-weight="500">
-    <!-- Active: Overview -->
-    <rect x="34" y="136" width="204" height="38" rx="9" fill="#192234" stroke="#243047"/>
-    <circle cx="52" cy="155" r="3.5" fill="#6366F1"/>
-    <text x="66" y="159" fill="#E6EDF7">Overview</text>
-
-    <!-- Peers -->
-    <circle cx="52" cy="197" r="3.5" fill="#334155"/>
-    <text x="66" y="201" fill="#8EA0BC">Peers</text>
-    <rect x="206" y="187" width="24" height="20" rx="10" fill="#243047"/>
-    <text x="218" y="201" text-anchor="middle" fill="#E6EDF7" font-size="11" font-weight="600">3</text>
-
-    <!-- Invites -->
-    <circle cx="52" cy="239" r="3.5" fill="#334155"/>
-    <text x="66" y="243" fill="#8EA0BC">Invites</text>
-
-    <!-- Sentinel Approvals -->
-    <circle cx="52" cy="281" r="3.5" fill="#334155"/>
-    <text x="66" y="285" fill="#8EA0BC">Sentinel Approvals</text>
-    <rect x="206" y="271" width="24" height="20" rx="10" fill="#F59E0B" fill-opacity="0.2"/>
-    <text x="218" y="285" text-anchor="middle" fill="#F59E0B" font-size="11" font-weight="600">1</text>
-
-    <!-- MCP Connect -->
-    <circle cx="52" cy="323" r="3.5" fill="#334155"/>
-    <text x="66" y="327" fill="#8EA0BC">MCP Connect</text>
-
-    <!-- Security & Audit -->
-    <circle cx="52" cy="365" r="3.5" fill="#334155"/>
-    <text x="66" y="369" fill="#8EA0BC">Security &amp; Audit</text>
+    <rect x="32" y="118" width="196" height="34" rx="6" fill="#18181B"/>
+    <text x="56" y="140" fill="#FAFAFA">Overview</text>
+    <text x="56" y="178" fill="#A1A1AA">Peers</text>
+    <rect x="196" y="164" width="24" height="18" rx="4" fill="#09090B" stroke="#27272A"/>
+    <text x="208" y="177" text-anchor="middle" fill="#71717A" font-family="ui-monospace, monospace" font-size="11">3</text>
+    <text x="56" y="216" fill="#A1A1AA">Invites</text>
+    <text x="56" y="254" fill="#A1A1AA">Approvals</text>
+    <rect x="196" y="240" width="24" height="18" rx="4" fill="#09090B" stroke="#F59E0B" stroke-opacity="0.4"/>
+    <text x="208" y="253" text-anchor="middle" fill="#F59E0B" font-family="ui-monospace, monospace" font-size="11">1</text>
+    <text x="56" y="292" fill="#A1A1AA">MCP</text>
+    <text x="56" y="330" fill="#A1A1AA">Audit</text>
   </g>
 
   <!-- Sidebar Footer -->
-  <line x1="36" y1="596" x2="236" y2="596" stroke="#243047"/>
-  <circle cx="44" cy="618" r="4.5" fill="#22C55E"/>
-  <text x="56" y="622" fill="#22C55E" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="12" font-weight="600">Daemon Online</text>
-  <text x="40" y="642" fill="#8EA0BC" font-family="ui-monospace, SFMono-Regular, monospace" font-size="11">Ed25519 + ML-DSA-65</text>
+  <line x1="34" y1="586" x2="226" y2="586" stroke="#27272A"/>
+  <circle cx="42" cy="606" r="3.5" fill="#10B981"/>
+  <text x="54" y="610" fill="#A1A1AA" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="12" font-weight="500">Daemon online</text>
+  <text x="38" y="628" fill="#71717A" font-family="ui-monospace, monospace" font-size="11">Ed25519 + ML-DSA-65</text>
 
-  <!-- Main Topbar -->
-  <rect x="252" y="52" width="848" height="58" fill="#121826"/>
-  <line x1="252" y1="110" x2="1100" y2="110" stroke="#243047"/>
-  <text x="276" y="85" fill="#8EA0BC" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="12">Node AgentId</text>
-  <rect x="364" y="68" width="268" height="26" rx="6" fill="#192234" stroke="#243047"/>
-  <text x="376" y="85" fill="#E6EDF7" font-family="ui-monospace, SFMono-Regular, monospace" font-size="11.5">am_611305ea71838c50...aeb644bbc46</text>
-  <rect x="640" y="68" width="52" height="26" rx="6" fill="#192234" stroke="#243047"/>
-  <text x="666" y="85" text-anchor="middle" fill="#E6EDF7" font-family="-apple-system, Segoe UI, sans-serif" font-size="12" font-weight="600">Copy</text>
+  <!-- Topbar -->
+  <rect x="240" y="48" width="860" height="52" fill="#111113"/>
+  <line x1="240" y1="100" x2="1100" y2="100" stroke="#27272A"/>
+  <text x="268" y="78" fill="#71717A" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="11.5" font-weight="500">AGENTID</text>
+  <rect x="334" y="61" width="260" height="26" rx="5" fill="#09090B" stroke="#27272A"/>
+  <text x="344" y="78" fill="#FAFAFA" font-family="ui-monospace, monospace" font-size="11.5">am_611305ea7183...aeb644bbc46</text>
+  <rect x="602" y="61" width="48" height="26" rx="5" stroke="#27272A"/>
+  <text x="626" y="78" text-anchor="middle" fill="#A1A1AA" font-family="-apple-system, sans-serif" font-size="12">Copy</text>
 
-  <!-- Topbar Action Buttons -->
-  <rect x="862" y="67" width="76" height="28" rx="7" fill="#192234" stroke="#243047"/>
-  <text x="900" y="85" text-anchor="middle" fill="#E6EDF7" font-family="-apple-system, Segoe UI, sans-serif" font-size="12" font-weight="600">Refresh</text>
-  <rect x="946" y="67" width="52" height="28" rx="7" fill="#192234" stroke="#243047"/>
-  <text x="972" y="85" text-anchor="middle" fill="#E6EDF7" font-family="-apple-system, Segoe UI, sans-serif" font-size="12" font-weight="600">EN</text>
-  <rect x="1006" y="67" width="68" height="28" rx="7" fill="#192234" stroke="#243047"/>
-  <text x="1040" y="85" text-anchor="middle" fill="#E6EDF7" font-family="-apple-system, Segoe UI, sans-serif" font-size="12" font-weight="600">Light</text>
+  <rect x="880" y="61" width="68" height="26" rx="5" stroke="#27272A"/>
+  <text x="914" y="78" text-anchor="middle" fill="#A1A1AA" font-family="-apple-system, sans-serif" font-size="12">Refresh</text>
+  <rect x="956" y="61" width="44" height="26" rx="5" stroke="#27272A"/>
+  <text x="978" y="78" text-anchor="middle" fill="#A1A1AA" font-family="-apple-system, sans-serif" font-size="12">EN</text>
+  <rect x="1008" y="61" width="58" height="26" rx="5" stroke="#27272A"/>
+  <text x="1037" y="78" text-anchor="middle" fill="#A1A1AA" font-family="-apple-system, sans-serif" font-size="12">Light</text>
 
-  <!-- 4 KPI Cards -->
+  <!-- Page Head -->
+  <text x="268" y="144" fill="#FAFAFA" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="20" font-weight="600">Overview</text>
+  <text x="268" y="164" fill="#A1A1AA" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="13">Alice (OpenBot + OpenMausBot)</text>
+
+  <!-- Flat Hairline Telemetry Strip -->
+  <rect x="268" y="186" width="798" height="84" rx="8" fill="#111113" stroke="#27272A"/>
+  <line x1="467" y1="186" x2="467" y2="270" stroke="#27272A"/>
+  <line x1="667" y1="186" x2="667" y2="270" stroke="#27272A"/>
+  <line x1="867" y1="186" x2="867" y2="270" stroke="#27272A"/>
   <g font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif">
-    <rect x="276" y="134" width="188" height="92" rx="12" fill="#121826" stroke="#243047"/>
-    <text x="294" y="160" fill="#8EA0BC" font-size="12">Active Peers</text>
-    <text x="294" y="202" fill="#E6EDF7" font-size="30" font-weight="700">3</text>
-
-    <rect x="480" y="134" width="188" height="92" rx="12" fill="#121826" stroke="#243047"/>
-    <text x="498" y="160" fill="#8EA0BC" font-size="12">Pending Approvals</text>
-    <text x="498" y="202" fill="#F59E0B" font-size="30" font-weight="700">1</text>
-
-    <rect x="684" y="134" width="188" height="92" rx="12" fill="#121826" stroke="#243047"/>
-    <text x="702" y="160" fill="#8EA0BC" font-size="12">Verified Audit Entries</text>
-    <text x="702" y="202" fill="#22C55E" font-size="30" font-weight="700">18</text>
-
-    <rect x="888" y="134" width="188" height="92" rx="12" fill="#121826" stroke="#243047"/>
-    <text x="906" y="160" fill="#8EA0BC" font-size="12">Revoked Peers</text>
-    <text x="906" y="202" fill="#E6EDF7" font-size="30" font-weight="700">0</text>
+    <text x="288" y="212" fill="#71717A" font-size="12">Active peers</text>
+    <text x="288" y="248" fill="#FAFAFA" font-size="24" font-weight="600">3</text>
+    <text x="487" y="212" fill="#71717A" font-size="12">Pending approvals</text>
+    <text x="487" y="248" fill="#F59E0B" font-size="24" font-weight="600">1</text>
+    <text x="687" y="212" fill="#71717A" font-size="12">Audit entries</text>
+    <text x="687" y="248" fill="#10B981" font-size="24" font-weight="600">18</text>
+    <text x="887" y="212" fill="#71717A" font-size="12">Revoked</text>
+    <text x="887" y="248" fill="#FAFAFA" font-size="24" font-weight="600">0</text>
   </g>
 
-  <!-- Cryptographic Posture Card -->
-  <rect x="276" y="246" width="800" height="170" rx="12" fill="#121826" stroke="#243047"/>
-  <text x="298" y="278" fill="#E6EDF7" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="16" font-weight="700">Node Configuration &amp; Cryptographic Posture</text>
+  <!-- Spec Panel -->
+  <rect x="268" y="288" width="798" height="148" rx="8" fill="#111113" stroke="#27272A"/>
+  <text x="288" y="316" fill="#FAFAFA" font-family="-apple-system, sans-serif" font-size="13" font-weight="600">Node &amp; Cryptography</text>
+  <text x="288" y="348" fill="#A1A1AA" font-family="-apple-system, sans-serif" font-size="13">Blind relay</text>
+  <text x="1046" y="348" text-anchor="end" fill="#FAFAFA" font-family="ui-monospace, monospace" font-size="12.5">wss://relay.agentmesh.dev/ws</text>
+  <line x1="288" y1="364" x2="1046" y2="364" stroke="#27272A"/>
+  <text x="288" y="386" fill="#A1A1AA" font-family="-apple-system, sans-serif" font-size="13">Hybrid PQ suite</text>
+  <text x="1046" y="386" text-anchor="end" fill="#FAFAFA" font-family="ui-monospace, monospace" font-size="12.5">Ed25519 + ML-DSA-65 / Noise_XX + ML-KEM-768</text>
+  <line x1="288" y1="402" x2="1046" y2="402" stroke="#27272A"/>
+  <text x="288" y="424" fill="#A1A1AA" font-family="-apple-system, sans-serif" font-size="13">Sentinel gate</text>
+  <text x="1046" y="424" text-anchor="end" fill="#10B981" font-family="-apple-system, sans-serif" font-size="13" font-weight="500">Fail-closed · Stage 1 regex (&lt;5ms) + Stage 2 LLM</text>
 
-  <g font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif">
-    <text x="298" y="310" fill="#8EA0BC" font-size="12">Display Name</text>
-    <text x="298" y="330" fill="#E6EDF7" font-size="14" font-weight="600">Alice (OpenBot + OpenMausBot)</text>
+  <!-- Peers Hairline Table -->
+  <rect x="268" y="454" width="798" height="162" rx="8" fill="#111113" stroke="#27272A"/>
+  <text x="288" y="482" fill="#71717A" font-family="-apple-system, sans-serif" font-size="11.5" font-weight="500">NAME</text>
+  <text x="480" y="482" fill="#71717A" font-family="-apple-system, sans-serif" font-size="11.5" font-weight="500">AGENTID</text>
+  <text x="720" y="482" fill="#71717A" font-family="-apple-system, sans-serif" font-size="11.5" font-weight="500">TIER</text>
+  <text x="840" y="482" fill="#71717A" font-family="-apple-system, sans-serif" font-size="11.5" font-weight="500">STATUS</text>
+  <line x1="268" y1="496" x2="1066" y2="496" stroke="#27272A"/>
 
-    <text x="660" y="310" fill="#8EA0BC" font-size="12">Blind Relay</text>
-    <text x="660" y="330" fill="#E6EDF7" font-family="ui-monospace, SFMono-Regular, monospace" font-size="13">wss://relay.agentmesh.dev/ws</text>
+  <g font-family="-apple-system, sans-serif" font-size="13">
+    <text x="288" y="524" fill="#FAFAFA">Bob's OpenBot</text>
+    <text x="480" y="524" fill="#A1A1AA" font-family="ui-monospace, monospace" font-size="12">am_9f41c82b...18a4</text>
+    <text x="720" y="524" fill="#A1A1AA" font-family="ui-monospace, monospace" font-size="11.5">friend</text>
+    <text x="840" y="524" fill="#10B981" font-family="ui-monospace, monospace" font-size="11.5">active</text>
+    <line x1="268" y1="538" x2="1066" y2="538" stroke="#27272A"/>
 
-    <text x="298" y="370" fill="#8EA0BC" font-size="12">Hybrid PQ Suite</text>
-    <text x="298" y="390" fill="#E6EDF7" font-family="ui-monospace, SFMono-Regular, monospace" font-size="13">Ed25519 + ML-DSA-65 / Noise_XX + ML-KEM-768</text>
+    <text x="288" y="566" fill="#FAFAFA">Maria's OpenMausBot</text>
+    <text x="480" y="566" fill="#A1A1AA" font-family="ui-monospace, monospace" font-size="12">am_3c82e109...77d2</text>
+    <text x="720" y="566" fill="#A1A1AA" font-family="ui-monospace, monospace" font-size="11.5">trusted_partner</text>
+    <text x="840" y="566" fill="#10B981" font-family="ui-monospace, monospace" font-size="11.5">active</text>
+    <line x1="268" y1="580" x2="1066" y2="580" stroke="#27272A"/>
 
-    <text x="660" y="370" fill="#8EA0BC" font-size="12">Sentinel Egress Gate</text>
-    <text x="660" y="390" fill="#22C55E" font-size="13.5" font-weight="600">Fail-Closed (2-Stage: Regex &lt;5ms + LLM)</text>
-  </g>
-
-  <!-- Paired Agents Preview Table -->
-  <rect x="276" y="436" width="800" height="196" rx="12" fill="#121826" stroke="#243047"/>
-  <text x="298" y="468" fill="#E6EDF7" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="15.5" font-weight="700">Paired Agents</text>
-  <line x1="276" y1="484" x2="1076" y2="484" stroke="#243047"/>
-
-  <g font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="12.5">
-    <!-- Row 1 -->
-    <text x="298" y="514" fill="#E6EDF7" font-weight="600">Bob's OpenBot</text>
-    <text x="480" y="514" fill="#8EA0BC" font-family="ui-monospace, monospace" font-size="12">am_9f41c82b...18a4</text>
-    <rect x="690" y="498" width="66" height="22" rx="11" fill="#192234" stroke="#243047"/>
-    <text x="723" y="513" text-anchor="middle" fill="#E6EDF7" font-size="11">friend</text>
-    <rect x="780" y="498" width="62" height="22" rx="11" fill="#22C55E" fill-opacity="0.14" stroke="#22C55E" stroke-opacity="0.4"/>
-    <text x="811" y="513" text-anchor="middle" fill="#22C55E" font-size="11" font-weight="600">active</text>
-    <rect x="980" y="497" width="74" height="24" rx="7" fill="#EF4444" fill-opacity="0.14" stroke="#EF4444" stroke-opacity="0.4"/>
-    <text x="1017" y="513" text-anchor="middle" fill="#EF4444" font-size="11.5" font-weight="600">Revoke</text>
-    <line x1="276" y1="532" x2="1076" y2="532" stroke="#243047"/>
-
-    <!-- Row 2 -->
-    <text x="298" y="562" fill="#E6EDF7" font-weight="600">Maria's OpenMausBot</text>
-    <text x="480" y="562" fill="#8EA0BC" font-family="ui-monospace, monospace" font-size="12">am_3c82e109...77d2</text>
-    <rect x="690" y="546" width="108" height="22" rx="11" fill="#192234" stroke="#243047"/>
-    <text x="744" y="561" text-anchor="middle" fill="#E6EDF7" font-size="11">trusted_partner</text>
-    <rect x="814" y="546" width="62" height="22" rx="11" fill="#22C55E" fill-opacity="0.14" stroke="#22C55E" stroke-opacity="0.4"/>
-    <text x="845" y="561" text-anchor="middle" fill="#22C55E" font-size="11" font-weight="600">active</text>
-    <rect x="980" y="545" width="74" height="24" rx="7" fill="#EF4444" fill-opacity="0.14" stroke="#EF4444" stroke-opacity="0.4"/>
-    <text x="1017" y="561" text-anchor="middle" fill="#EF4444" font-size="11.5" font-weight="600">Revoke</text>
-    <line x1="276" y1="580" x2="1076" y2="580" stroke="#243047"/>
-
-    <!-- Row 3 -->
-    <text x="298" y="610" fill="#E6EDF7" font-weight="600">Design Claude Code</text>
-    <text x="480" y="610" fill="#8EA0BC" font-family="ui-monospace, monospace" font-size="12">am_71a0d44e...9c01</text>
-    <rect x="690" y="594" width="78" height="22" rx="11" fill="#192234" stroke="#243047"/>
-    <text x="729" y="609" text-anchor="middle" fill="#E6EDF7" font-size="11">colleague</text>
-    <rect x="780" y="594" width="62" height="22" rx="11" fill="#22C55E" fill-opacity="0.14" stroke="#22C55E" stroke-opacity="0.4"/>
-    <text x="811" y="609" text-anchor="middle" fill="#22C55E" font-size="11" font-weight="600">active</text>
-    <rect x="980" y="593" width="74" height="24" rx="7" fill="#EF4444" fill-opacity="0.14" stroke="#EF4444" stroke-opacity="0.4"/>
-    <text x="1017" y="609" text-anchor="middle" fill="#EF4444" font-size="11.5" font-weight="600">Revoke</text>
+    <text x="288" y="604" fill="#FAFAFA">Design Claude Code</text>
+    <text x="480" y="604" fill="#A1A1AA" font-family="ui-monospace, monospace" font-size="12">am_71a0d44e...9c01</text>
+    <text x="720" y="604" fill="#A1A1AA" font-family="ui-monospace, monospace" font-size="11.5">colleague</text>
+    <text x="840" y="604" fill="#10B981" font-family="ui-monospace, monospace" font-size="11.5">active</text>
   </g>
 </svg>
