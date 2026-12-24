@@ -57,31 +57,88 @@ code, .mono { font-family: var(--mono); font-size: 12.5px; }
   border-right: 1px solid var(--border);
   display: flex;
   flex-direction: column;
-  padding: 16px 12px;
-  transition: width 160ms ease;
+  padding: 12px 10px;
+  overflow: hidden;
+  transition: width 200ms cubic-bezier(0.2, 0, 0, 1);
 }
 
 .sidebar.collapsed {
   width: 60px;
-  padding: 16px 8px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: 40px;
+  padding: 0 6px;
+  margin-bottom: 12px;
+  position: relative;
+}
+
+.sidebar-toggle {
+  margin-left: auto;
+  border-color: transparent;
+  flex-shrink: 0;
+}
+.sidebar-toggle:hover { border-color: var(--border); }
+
+.brand-name,
+.nav-label,
+.nav-count,
+.footer-label {
+  white-space: nowrap;
+  overflow: hidden;
+  transition: opacity 150ms ease, max-width 200ms cubic-bezier(0.2, 0, 0, 1);
+  opacity: 1;
+  max-width: 160px;
 }
 
 .sidebar.collapsed .brand {
-  flex-direction: column;
   justify-content: center;
-  gap: 10px;
-  padding: 4px 0 14px;
+  padding: 0;
 }
-.sidebar.collapsed .sidebar-toggle { margin-left: 0; }
-.sidebar-toggle { margin-left: auto; border-color: transparent; }
-.sidebar-toggle:hover { border-color: var(--border); }
+.sidebar.collapsed .brand-logo-img {
+  position: absolute;
+  opacity: 1;
+  transition: opacity 140ms ease;
+}
+.sidebar.collapsed .sidebar-toggle {
+  margin-left: 0;
+  opacity: 0;
+  z-index: 2;
+  background: var(--surface);
+  transition: opacity 140ms ease, border-color 120ms ease;
+}
+.sidebar.collapsed .brand:hover .brand-logo-img,
+.sidebar.collapsed .brand:focus-within .brand-logo-img {
+  opacity: 0;
+}
+.sidebar.collapsed .brand:hover .sidebar-toggle,
+.sidebar.collapsed .brand:focus-within .sidebar-toggle {
+  opacity: 1;
+  border-color: var(--border);
+}
+
 .sidebar.collapsed .brand-name,
 .sidebar.collapsed .version-pill,
 .sidebar.collapsed .nav-label,
 .sidebar.collapsed .nav-count,
-.sidebar.collapsed .footer-label { display: none; }
-.sidebar.collapsed .nav-item { justify-content: center; padding: 9px; }
-.sidebar.collapsed .daemon-state { justify-content: center; }
+.sidebar.collapsed .footer-label {
+  opacity: 0;
+  max-width: 0;
+  padding: 0;
+  margin: 0;
+  border-width: 0;
+  pointer-events: none;
+}
+
+.sidebar.collapsed .nav-item {
+  justify-content: center;
+  gap: 0;
+  padding: 9px 0;
+}
+.sidebar.collapsed .daemon-state { justify-content: center; gap: 0; }
 
 .brand-logo-img {
   display: block;
