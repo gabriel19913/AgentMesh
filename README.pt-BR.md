@@ -53,6 +53,19 @@ Consulte [`docs/SDD.md`](docs/SDD.md) para a especificação Spec-Driven Develop
 
 ---
 
+## Níveis de Confiança (`TrustTier`) e Políticas Padrão
+
+Cada peer pareado recebe um `TrustTier` explícito que define o limite de saída, o rigor do Sentinel Gate e como negociações recebidas (*inbound*) são tratadas (personalizável em `[inbound_policies]` no `config.toml`):
+
+| Trust Tier | Tamanho Máx. / Msg | Tópicos Permitidos por Padrão | Negociações Recebidas (Inbound) |
+| --- | --- | --- | --- |
+| **`TrustedPartner`** | 16 KB | `scheduling`, `collaboration`, `general` | `AutoAcceptWithSnapshot` (aceita automaticamente com snapshot pré-autorizado) |
+| **`Friend`** | 8 KB | `scheduling`, `social` | `AutoAcceptWithSnapshot` |
+| **`Colleague`** | 8 KB | `scheduling`, `work` | `RequireHumanApproval` (retida até aprovação humana) |
+| **`External`** | 4 KB | `scheduling` | `RequireHumanApproval` (política mais restritiva) |
+
+---
+
 ## Como Duas Pessoas se Conectam (Na Prática)
 
 Uma dúvida comum é: *"Os dois precisam instalar o AgentMesh? E os dois precisam de uma VPS?"*
