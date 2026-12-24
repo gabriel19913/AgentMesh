@@ -20,28 +20,33 @@
   <rect x="20" y="48" width="220" height="596" fill="#111113"/>
   <line x1="240" y1="48" x2="240" y2="644" stroke="#27272A"/>
 
-  <!-- Sidebar Brand with New Hexagonal Mesh Logo -->
-  <g transform="translate(36, 68)">
+  <!-- Sidebar Brand: Official Hexagonal PQ Logo + Gemini-style Collapse Icon -->
+  <g transform="translate(36, 66)">
     <rect width="28" height="28" rx="7" fill="#09090B" stroke="#3F3F46"/>
-    <path d="M14 6 L7 20 L21 20 Z" stroke="#FAFAFA" stroke-width="1.6" stroke-linejoin="round"/>
+    <polygon points="14,5 22,9.5 22,18.5 14,23 6,18.5 6,9.5" stroke="#3F3F46" stroke-width="1"/>
+    <path d="M14 7 L8 19 L20 19 Z" stroke="#FAFAFA" stroke-width="1.5" stroke-linejoin="round"/>
     <circle cx="14" cy="15.5" r="2.2" fill="#10B981"/>
     <text x="38" y="19" fill="#FAFAFA" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Inter, sans-serif" font-size="14.5" font-weight="600">AgentMesh</text>
-    <text x="166" y="19" fill="#71717A" font-family="ui-monospace, monospace" font-size="11">v0.1</text>
+    <!-- Gemini-style sidebar toggle icon -->
+    <g transform="translate(168, 6)" stroke="#71717A" stroke-width="1.5">
+      <rect x="0" y="0" width="16" height="16" rx="3"/>
+      <line x1="5.5" y1="0" x2="5.5" y2="16"/>
+    </g>
   </g>
 
   <!-- Nav -->
   <g font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Inter, sans-serif" font-size="13.5" font-weight="500">
-    <rect x="32" y="118" width="196" height="34" rx="6" fill="#18181B"/>
-    <text x="56" y="140" fill="#FAFAFA">Overview</text>
-    <text x="56" y="178" fill="#A1A1AA">Peers</text>
-    <rect x="196" y="164" width="24" height="18" rx="4" fill="#09090B" stroke="#27272A"/>
-    <text x="208" y="177" text-anchor="middle" fill="#71717A" font-family="ui-monospace, monospace" font-size="11">3</text>
-    <text x="56" y="216" fill="#A1A1AA">Invites</text>
-    <text x="56" y="254" fill="#A1A1AA">Approvals</text>
-    <rect x="196" y="240" width="24" height="18" rx="4" fill="#09090B" stroke="#F59E0B" stroke-opacity="0.4"/>
-    <text x="208" y="253" text-anchor="middle" fill="#F59E0B" font-family="ui-monospace, monospace" font-size="11">1</text>
-    <text x="56" y="292" fill="#A1A1AA">MCP</text>
-    <text x="56" y="330" fill="#A1A1AA">Audit</text>
+    <rect x="32" y="116" width="196" height="34" rx="6" fill="#18181B"/>
+    <text x="56" y="138" fill="#FAFAFA">Overview</text>
+    <text x="56" y="176" fill="#A1A1AA">Peers</text>
+    <rect x="196" y="162" width="24" height="18" rx="4" fill="#09090B" stroke="#27272A"/>
+    <text x="208" y="175" text-anchor="middle" fill="#71717A" font-family="ui-monospace, monospace" font-size="11">3</text>
+    <text x="56" y="214" fill="#A1A1AA">Invites</text>
+    <text x="56" y="252" fill="#A1A1AA">Approvals</text>
+    <rect x="196" y="238" width="24" height="18" rx="4" fill="#09090B" stroke="#F59E0B" stroke-opacity="0.4"/>
+    <text x="208" y="251" text-anchor="middle" fill="#F59E0B" font-family="ui-monospace, monospace" font-size="11">1</text>
+    <text x="56" y="290" fill="#A1A1AA">MCP</text>
+    <text x="56" y="328" fill="#A1A1AA">Audit</text>
   </g>
 
   <!-- Sidebar Footer -->
@@ -59,19 +64,23 @@
   <rect x="602" y="61" width="48" height="26" rx="5" stroke="#27272A"/>
   <text x="626" y="78" text-anchor="middle" fill="#A1A1AA" font-family="-apple-system, sans-serif" font-size="12">Copy</text>
 
-  <rect x="880" y="61" width="68" height="26" rx="5" stroke="#27272A"/>
-  <text x="914" y="78" text-anchor="middle" fill="#A1A1AA" font-family="-apple-system, sans-serif" font-size="12">Refresh</text>
-  <rect x="956" y="61" width="44" height="26" rx="5" stroke="#27272A"/>
-  <text x="978" y="78" text-anchor="middle" fill="#A1A1AA" font-family="-apple-system, sans-serif" font-size="12">EN</text>
-  <rect x="1008" y="61" width="58" height="26" rx="5" stroke="#27272A"/>
-  <text x="1037" y="78" text-anchor="middle" fill="#A1A1AA" font-family="-apple-system, sans-serif" font-size="12">Light</text>
+  <rect x="904" y="61" width="68" height="26" rx="5" stroke="#27272A"/>
+  <text x="938" y="78" text-anchor="middle" fill="#A1A1AA" font-family="-apple-system, sans-serif" font-size="12">Refresh</text>
+  <rect x="980" y="61" width="44" height="26" rx="5" stroke="#27272A"/>
+  <text x="1002" y="78" text-anchor="middle" fill="#A1A1AA" font-family="-apple-system, sans-serif" font-size="12">EN</text>
+  <!-- Sun Icon Theme Toggle -->
+  <rect x="1032" y="61" width="32" height="26" rx="5" stroke="#27272A"/>
+  <g transform="translate(1040, 66)" stroke="#A1A1AA" stroke-width="1.5" stroke-linecap="round">
+    <circle cx="8" cy="8" r="3"/>
+    <path d="M8 1.5v1.5M8 13v1.5M1.5 8H3M13 8h1.5M3.4 3.4l1 1M11.6 11.6l1 1M3.4 12.6l1-1M11.6 4.4l1-1"/>
+  </g>
 
   <!-- Page Head -->
   <text x="268" y="144" fill="#FAFAFA" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="20" font-weight="600">Overview</text>
   <text x="268" y="164" fill="#A1A1AA" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="13">Alice (OpenBot + OpenMausBot)</text>
 
   <!-- Flat Hairline Telemetry Strip -->
-  <rect x="268" y="186" width="798" height="84" rx="8" fill="#111113" stroke="#27272A"/>
+  <rect x="268" y="186" width="798" height="84" rx="10" fill="#111113" stroke="#27272A"/>
   <line x1="467" y1="186" x2="467" y2="270" stroke="#27272A"/>
   <line x1="667" y1="186" x2="667" y2="270" stroke="#27272A"/>
   <line x1="867" y1="186" x2="867" y2="270" stroke="#27272A"/>
@@ -87,7 +96,7 @@
   </g>
 
   <!-- Spec Panel -->
-  <rect x="268" y="288" width="798" height="148" rx="8" fill="#111113" stroke="#27272A"/>
+  <rect x="268" y="288" width="798" height="148" rx="10" fill="#111113" stroke="#27272A"/>
   <text x="288" y="316" fill="#FAFAFA" font-family="-apple-system, sans-serif" font-size="13" font-weight="600">Node &amp; Cryptography</text>
   <text x="288" y="348" fill="#A1A1AA" font-family="-apple-system, sans-serif" font-size="13">Blind relay</text>
   <text x="1046" y="348" text-anchor="end" fill="#FAFAFA" font-family="ui-monospace, monospace" font-size="12.5">wss://relay.agentmesh.dev/ws</text>
@@ -98,30 +107,39 @@
   <text x="288" y="424" fill="#A1A1AA" font-family="-apple-system, sans-serif" font-size="13">Sentinel gate</text>
   <text x="1046" y="424" text-anchor="end" fill="#10B981" font-family="-apple-system, sans-serif" font-size="13" font-weight="500">Fail-closed · Stage 1 regex (&lt;5ms) + Stage 2 LLM</text>
 
-  <!-- Peers Hairline Table -->
-  <rect x="268" y="454" width="798" height="162" rx="8" fill="#111113" stroke="#27272A"/>
+  <!-- Peers Hairline Table with Initial Avatars -->
+  <rect x="268" y="454" width="798" height="166" rx="10" fill="#111113" stroke="#27272A"/>
   <text x="288" y="482" fill="#71717A" font-family="-apple-system, sans-serif" font-size="11.5" font-weight="500">NAME</text>
-  <text x="480" y="482" fill="#71717A" font-family="-apple-system, sans-serif" font-size="11.5" font-weight="500">AGENTID</text>
-  <text x="720" y="482" fill="#71717A" font-family="-apple-system, sans-serif" font-size="11.5" font-weight="500">TIER</text>
-  <text x="840" y="482" fill="#71717A" font-family="-apple-system, sans-serif" font-size="11.5" font-weight="500">STATUS</text>
+  <text x="510" y="482" fill="#71717A" font-family="-apple-system, sans-serif" font-size="11.5" font-weight="500">AGENTID</text>
+  <text x="730" y="482" fill="#71717A" font-family="-apple-system, sans-serif" font-size="11.5" font-weight="500">TIER</text>
+  <text x="860" y="482" fill="#71717A" font-family="-apple-system, sans-serif" font-size="11.5" font-weight="500">STATUS</text>
   <line x1="268" y1="496" x2="1066" y2="496" stroke="#27272A"/>
 
   <g font-family="-apple-system, sans-serif" font-size="13">
-    <text x="288" y="524" fill="#FAFAFA">Bob's OpenBot</text>
-    <text x="480" y="524" fill="#A1A1AA" font-family="ui-monospace, monospace" font-size="12">am_9f41c82b...18a4</text>
-    <text x="720" y="524" fill="#A1A1AA" font-family="ui-monospace, monospace" font-size="11.5">friend</text>
-    <text x="840" y="524" fill="#10B981" font-family="ui-monospace, monospace" font-size="11.5">active</text>
+    <!-- Row 1 -->
+    <rect x="288" y="505" width="26" height="26" rx="6" fill="#09090B" stroke="#10B981" stroke-opacity="0.5"/>
+    <text x="301" y="522" text-anchor="middle" fill="#10B981" font-family="ui-monospace, monospace" font-size="10.5" font-weight="600">BO</text>
+    <text x="324" y="523" fill="#FAFAFA">Bob's OpenBot</text>
+    <text x="510" y="523" fill="#A1A1AA" font-family="ui-monospace, monospace" font-size="12">am_9f41c82b...18a4</text>
+    <text x="730" y="523" fill="#A1A1AA" font-family="ui-monospace, monospace" font-size="11.5">friend</text>
+    <text x="860" y="523" fill="#10B981" font-family="ui-monospace, monospace" font-size="11.5">active</text>
     <line x1="268" y1="538" x2="1066" y2="538" stroke="#27272A"/>
 
-    <text x="288" y="566" fill="#FAFAFA">Maria's OpenMausBot</text>
-    <text x="480" y="566" fill="#A1A1AA" font-family="ui-monospace, monospace" font-size="12">am_3c82e109...77d2</text>
-    <text x="720" y="566" fill="#A1A1AA" font-family="ui-monospace, monospace" font-size="11.5">trusted_partner</text>
-    <text x="840" y="566" fill="#10B981" font-family="ui-monospace, monospace" font-size="11.5">active</text>
+    <!-- Row 2 -->
+    <rect x="288" y="546" width="26" height="26" rx="6" fill="#09090B" stroke="#10B981" stroke-opacity="0.5"/>
+    <text x="301" y="563" text-anchor="middle" fill="#10B981" font-family="ui-monospace, monospace" font-size="10.5" font-weight="600">MO</text>
+    <text x="324" y="564" fill="#FAFAFA">Maria's OpenMausBot</text>
+    <text x="510" y="564" fill="#A1A1AA" font-family="ui-monospace, monospace" font-size="12">am_3c82e109...77d2</text>
+    <text x="730" y="564" fill="#A1A1AA" font-family="ui-monospace, monospace" font-size="11.5">trusted_partner</text>
+    <text x="860" y="564" fill="#10B981" font-family="ui-monospace, monospace" font-size="11.5">active</text>
     <line x1="268" y1="580" x2="1066" y2="580" stroke="#27272A"/>
 
-    <text x="288" y="604" fill="#FAFAFA">Design Claude Code</text>
-    <text x="480" y="604" fill="#A1A1AA" font-family="ui-monospace, monospace" font-size="12">am_71a0d44e...9c01</text>
-    <text x="720" y="604" fill="#A1A1AA" font-family="ui-monospace, monospace" font-size="11.5">colleague</text>
-    <text x="840" y="604" fill="#10B981" font-family="ui-monospace, monospace" font-size="11.5">active</text>
+    <!-- Row 3 -->
+    <rect x="288" y="587" width="26" height="26" rx="6" fill="#09090B" stroke="#10B981" stroke-opacity="0.5"/>
+    <text x="301" y="604" text-anchor="middle" fill="#10B981" font-family="ui-monospace, monospace" font-size="10.5" font-weight="600">DC</text>
+    <text x="324" y="605" fill="#FAFAFA">Design Claude Code</text>
+    <text x="510" y="605" fill="#A1A1AA" font-family="ui-monospace, monospace" font-size="12">am_71a0d44e...9c01</text>
+    <text x="730" y="605" fill="#A1A1AA" font-family="ui-monospace, monospace" font-size="11.5">colleague</text>
+    <text x="860" y="605" fill="#10B981" font-family="ui-monospace, monospace" font-size="11.5">active</text>
   </g>
 </svg>
