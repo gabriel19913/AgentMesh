@@ -1,0 +1,15 @@
+# RustSec cargo-audit policy for AgentMesh
+# Every ignored advisory MUST include a clear security justification and removal condition.
+
+[advisories]
+ignore = [
+    # curve25519-dalek 4.1.3: AVX-512 backend bug ONLY affects Rust nightly builds.
+    # AgentMesh builds strictly on Rust stable (1.100.1+); unaffected per advisory workaround.
+    # Remove when migrating the RustCrypto group to curve25519-dalek >= 5.1.0.
+    "RUSTSEC-2026-0620",
+
+    # libsqlite3-sys 0.30.1: pulled transitively by latest sqlx-sqlite 0.9.1.
+    # AgentMesh only runs local parameterized SQLite queries (no untrusted SQL execution).
+    # Remove as soon as sqlx-sqlite updates to libsqlite3-sys >= 0.39.0.
+    "RUSTSEC-2026-0459",
+]
