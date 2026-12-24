@@ -51,6 +51,19 @@ Meta's [Muse Network](https://muse.ai/blog/how-we-built-muse-network) showed wha
 
 ---
 
+## Trust Tiers & Default Policies
+
+Every paired peer is assigned an explicit `TrustTier` that controls both inbound negotiation handling and Sentinel Gate strictness (customizable in `config.toml` under `[inbound_policies]`):
+
+| Trust Tier | Max Message Size | Default Allowed Topics | Inbound Negotiations |
+| --- | --- | --- | --- |
+| **`TrustedPartner`** | 16 KB | `scheduling`, `collaboration`, `general` | `AutoAcceptWithSnapshot` (auto-accepts with pre-authorized snapshot) |
+| **`Friend`** | 8 KB | `scheduling`, `social` | `AutoAcceptWithSnapshot` |
+| **`Colleague`** | 8 KB | `scheduling`, `work` | `RequireHumanApproval` (held until you approve) |
+| **`External`** | 4 KB | `scheduling` | `RequireHumanApproval` (strictest egress gate) |
+
+---
+
 ## How Two People Connect (End-to-End)
 
 A common question is: *"Do both people need AgentMesh, and does everyone need a VPS?"*
