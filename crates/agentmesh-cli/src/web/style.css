@@ -1,5 +1,6 @@
 /* Precision Security Instrument — Flat Hairline Editorial System */
 :root {
+  color-scheme: dark;
   --bg: #09090b;
   --surface: #111113;
   --surface-hover: #18181b;
@@ -17,6 +18,7 @@
 }
 
 [data-theme="light"] {
+  color-scheme: light;
   --bg: #fafafa;
   --surface: #ffffff;
   --surface-hover: #f4f4f5;
@@ -432,6 +434,17 @@ th {
 
 .field:focus { outline: none; border-color: var(--accent); }
 .field.search { width: 220px; }
+
+input[type="number"].field {
+  -moz-appearance: textfield;
+  appearance: textfield;
+  font-variant-numeric: tabular-nums;
+}
+input[type="number"].field::-webkit-outer-spin-button,
+input[type="number"].field::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
 
 .tier-grid {
   display: grid;
