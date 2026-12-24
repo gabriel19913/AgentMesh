@@ -64,7 +64,15 @@ code, .mono { font-family: var(--mono); font-size: 12.5px; }
   padding: 16px 8px;
 }
 
-.sidebar.collapsed .brand { justify-content: center; padding: 4px 0 18px; }
+.sidebar.collapsed .brand {
+  flex-direction: column;
+  justify-content: center;
+  gap: 10px;
+  padding: 4px 0 14px;
+}
+.sidebar.collapsed .sidebar-toggle { margin-left: 0; }
+.sidebar-toggle { margin-left: auto; border-color: transparent; }
+.sidebar-toggle:hover { border-color: var(--border); }
 .sidebar.collapsed .brand-name,
 .sidebar.collapsed .version-pill,
 .sidebar.collapsed .nav-label,
